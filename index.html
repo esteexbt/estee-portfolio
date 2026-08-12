@@ -28,13 +28,19 @@
   <div class="noise"></div>
   <div class="cursor-dot" id="cursor"></div>
 
+  <!-- Scroll progress -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- Cursor follower text -->
+  <div class="cursor-label" id="cursorLabel"></div>
+
   <nav class="site-nav">
-    <a class="logo" href="#">ESTEEXBT®</a>
+    <a class="logo magnetic" href="#" data-cursor="TOP">ESTEEXBT®</a>
 
     <div class="navlinks">
-      <a href="#work">Work</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
+      <a href="#work" data-cursor="VIEW">Work</a>
+      <a href="#about" data-cursor="ABOUT">About</a>
+      <a href="#contact" data-cursor="TALK">Contact</a>
     </div>
   </nav>
 
@@ -48,28 +54,42 @@
 
         <div class="hero-copy">
 
-          <h1>
-            <span>CREATIVE</span>
-            <span class="outline">EXPERT</span>
+          <h1 class="hero-title">
+            <span class="hero-line">
+              <span class="hero-word">CREATIVE</span>
+            </span>
+
+            <span class="hero-line">
+              <span class="hero-word outline">EXPERT</span>
+            </span>
           </h1>
 
           <div class="hero-bottom">
 
-            <p class="intro">
+            <p class="intro hero-reveal">
               Creative strategist &amp; multidisciplinary designer building identities,
               digital experiences and visual stories for brands that want to be
               impossible to ignore.
             </p>
 
-            <a href="#contact" class="hero-cta">
-              LET'S WORK TOGETHER <span>↗</span>
+            <a
+              href="#contact"
+              class="hero-cta magnetic"
+              data-cursor="LET'S TALK"
+            >
+              LET'S WORK TOGETHER
+              <span>↗</span>
             </a>
 
           </div>
 
         </div>
 
-        <div class="hero-image-wrap frame">
+        <div
+          class="hero-image-wrap frame"
+          data-speed="0.12"
+          data-cursor="EXPLORE"
+        >
 
           <span class="corner corner-tl"></span>
           <span class="corner corner-tr"></span>
@@ -80,12 +100,20 @@
             ESTEE / CREATIVE
           </div>
 
-          <img
-            class="hero-image"
-            id="heroImg"
-            alt="Estee — multidisciplinary creative"
-            src="assets/hero.jpg"
-          >
+          <div class="hero-image-inner">
+
+            <img
+              class="hero-image"
+              id="heroImg"
+              alt="Estee — multidisciplinary creative"
+              src="assets/hero.jpg"
+            >
+
+          </div>
+
+          <div class="hero-image-label-bottom">
+            01 / 01
+          </div>
 
           <div class="hero-image-caption">
             MULTIDISCIPLINARY<br>
@@ -95,17 +123,21 @@
         </div>
 
         <div class="scroll">
-          ↓ Scroll to explore
+          <span class="scroll-line"></span>
+          <span>↓ Scroll to explore</span>
         </div>
 
       </div>
+
+      <div class="hero-orbit orbit-one"></div>
+      <div class="hero-orbit orbit-two"></div>
 
     </section>
 
 
     <!-- ================= MARQUEE ================= -->
 
-    <div class="marquee">
+    <div class="marquee" data-cursor="SCROLL">
 
       <div class="marquee-track">
 
@@ -134,11 +166,13 @@
 
     <section class="section" id="work">
 
-      <div class="section-head">
+      <div class="section-head reveal-heading">
+
         <h2>
-          DESIGN<br>
-          PROJECTS.
+          <span>DESIGN</span><br>
+          <span>PROJECTS.</span>
         </h2>
+
       </div>
 
       <div class="work">
@@ -146,10 +180,11 @@
         <!-- DESIGN 01 -->
 
         <a
-          class="project frame reveal"
+          class="project frame reveal tilt-card"
           href="https://www.behance.net/gallery/254183213/Aumo-brand-design"
           target="_blank"
           rel="noopener"
+          data-cursor="OPEN"
         >
 
           <span class="corner corner-tl"></span>
@@ -159,10 +194,12 @@
 
           <div class="project-visual">
 
-            <img
-              src="assets/aumo.jpg"
-              alt="Aumo project"
-            >
+            <div class="project-image-wrap">
+              <img
+                src="assets/aumo.jpg"
+                alt="Aumo project"
+              >
+            </div>
 
           </div>
 
@@ -192,10 +229,11 @@
         <!-- DESIGN 02 -->
 
         <a
-          class="project frame reveal"
+          class="project frame reveal tilt-card"
           href="https://www.behance.net/gallery/254183795/Voya-Web-design"
           target="_blank"
           rel="noopener"
+          data-cursor="OPEN"
         >
 
           <span class="corner corner-tl"></span>
@@ -205,10 +243,12 @@
 
           <div class="project-visual">
 
-            <img
-              src="assets/voya.jpg"
-              alt="Voya project"
-            >
+            <div class="project-image-wrap">
+              <img
+                src="assets/voya.jpg"
+                alt="Voya project"
+              >
+            </div>
 
           </div>
 
@@ -238,10 +278,11 @@
         <!-- DESIGN 03 -->
 
         <a
-          class="project frame reveal"
+          class="project frame reveal tilt-card"
           href="https://www.behance.net/gallery/251078079/PROVYN-Brand-Design"
           target="_blank"
           rel="noopener"
+          data-cursor="OPEN"
         >
 
           <span class="corner corner-tl"></span>
@@ -251,10 +292,12 @@
 
           <div class="project-visual">
 
-            <img
-              src="assets/provyn.jpg"
-              alt="Provyn project"
-            >
+            <div class="project-image-wrap">
+              <img
+                src="assets/provyn.jpg"
+                alt="Provyn project"
+              >
+            </div>
 
           </div>
 
@@ -284,10 +327,11 @@
         <!-- DESIGN 04 -->
 
         <a
-          class="project frame reveal"
+          class="project frame reveal tilt-card"
           href="https://www.behance.net/gallery/251181739/Merch-Design-for-Houdini-Swap"
           target="_blank"
           rel="noopener"
+          data-cursor="OPEN"
         >
 
           <span class="corner corner-tl"></span>
@@ -297,10 +341,12 @@
 
           <div class="project-visual">
 
-            <img
-              src="assets/houdini.jpg"
-              alt="Houdini Swap project"
-            >
+            <div class="project-image-wrap">
+              <img
+                src="assets/houdini.jpg"
+                alt="Houdini Swap project"
+              >
+            </div>
 
           </div>
 
@@ -329,13 +375,14 @@
       </div>
 
 
-      <div class="work-more">
+      <div class="work-more reveal">
 
         <a
           href="https://www.behance.net/esteexbt"
           target="_blank"
           rel="noopener"
-          class="see-more"
+          class="see-more magnetic"
+          data-cursor="MORE"
         >
           SEE MORE <span>↗</span>
         </a>
@@ -349,11 +396,11 @@
 
     <section class="section" id="video-work">
 
-      <div class="section-head">
+      <div class="section-head reveal-heading">
 
         <h2>
-          VIDEO<br>
-          CONTENT.
+          <span>VIDEO</span><br>
+          <span>CONTENT.</span>
         </h2>
 
       </div>
@@ -362,20 +409,20 @@
       <div class="work">
 
 
-        <!-- ================= VIDEO 01 ================= -->
+        <!-- VIDEO 01 -->
 
         <a
-          class="project video-project frame reveal"
+          class="project video-project frame reveal tilt-card"
           href="https://x.com/esteexbt/status/2084208228515156095"
           target="_blank"
           rel="noopener"
+          data-cursor="WATCH"
         >
 
           <span class="corner corner-tl"></span>
           <span class="corner corner-tr"></span>
           <span class="corner corner-bl"></span>
           <span class="corner corner-br"></span>
-
 
           <div class="video-visual">
 
@@ -398,31 +445,17 @@
 
           <div class="video-content">
 
-
-            <!-- AUTHOR -->
-
             <div class="video-author">
 
               <div class="video-avatar">
-
-                <img
-                  src="assets/profile.jpg"
-                  alt="Estee"
-                >
-
+                <img src="assets/profile.jpg" alt="Estee">
               </div>
-
 
               <div>
 
                 <div class="video-name">
-
                   Estee
-
-                  <span class="verified">
-                    ✓
-                  </span>
-
+                  <span class="verified">✓</span>
                 </div>
 
                 <div class="video-handle">
@@ -431,7 +464,6 @@
 
               </div>
 
-
               <div class="x-badge">
                 𝕏
               </div>
@@ -439,145 +471,95 @@
             </div>
 
 
-            <!-- DESCRIPTION -->
-
             <div class="video-description">
-
               This is an Official Announcement that I am now a Video Content Creator.
-
             </div>
 
-
-            <!-- META -->
 
             <div class="video-meta">
-
-              <span>
-                VIDEO / CREATIVE
-              </span>
-
-              <span>
-                2026
-              </span>
-
+              <span>VIDEO / CREATIVE</span>
+              <span>2026</span>
             </div>
 
-
-            <!-- STATS -->
 
             <div class="video-stats">
 
               <span>
-                <span class="stat-icon">
-                  ♡
-                </span>
+                <span class="stat-icon">♡</span>
                 113
               </span>
 
               <span>
-                <span class="stat-icon">
-                  ↻
-                </span>
+                <span class="stat-icon">↻</span>
                 18
               </span>
 
               <span>
-                <span class="stat-icon">
-                  ◯
-                </span>
+                <span class="stat-icon">◯</span>
                 44
               </span>
 
               <span>
-                <span class="stat-icon">
-                  ◉
-                </span>
+                <span class="stat-icon">◉</span>
                 2.2K
               </span>
 
             </div>
 
 
-            <!-- X LINK -->
-
             <div class="video-link">
-
               VIEW ON X
-
-              <span>
-                ↗
-              </span>
-
+              <span>↗</span>
             </div>
-
 
           </div>
 
         </a>
 
 
-
-        <!-- ================= VIDEO 02 ================= -->
+        <!-- VIDEO 02 -->
 
         <a
-          class="project video-project frame reveal"
+          class="project video-project frame reveal tilt-card"
           href="https://x.com/esteexbt/status/2084208228515156095"
           target="_blank"
           rel="noopener"
+          data-cursor="WATCH"
         >
 
           <span class="corner corner-tl"></span>
           <span class="corner corner-tr"></span>
           <span class="corner corner-bl"></span>
           <span class="corner corner-br"></span>
-
 
           <div class="video-visual">
 
             <img
               class="video-thumbnail"
               src="assets/be-yourself.jpg"
-              alt="Estee video — Official Announcement"
+              alt="Estee video"
             >
 
-            <div class="video-play">
-              ▶
-            </div>
+            <div class="video-play">▶</div>
 
-            <div class="video-duration">
-              0:30
-            </div>
+            <div class="video-duration">0:30</div>
 
           </div>
 
 
           <div class="video-content">
 
-
-            <!-- AUTHOR -->
-
             <div class="video-author">
 
               <div class="video-avatar">
-
-                <img
-                  src="assets/profile.jpg"
-                  alt="Estee"
-                >
-
+                <img src="assets/profile.jpg" alt="Estee">
               </div>
-
 
               <div>
 
                 <div class="video-name">
-
                   Estee
-
-                  <span class="verified">
-                    ✓
-                  </span>
-
+                  <span class="verified">✓</span>
                 </div>
 
                 <div class="video-handle">
@@ -586,153 +568,100 @@
 
               </div>
 
-
-              <div class="x-badge">
-                𝕏
-              </div>
+              <div class="x-badge">𝕏</div>
 
             </div>
 
-
-            <!-- DESCRIPTION -->
 
             <div class="video-description">
-
-               Late Nights as a Student, Shot on a Tecno Camon 30 4g.
-
+              Late Nights as a Student, Shot on a Tecno Camon 30 4g.
             </div>
 
-
-            <!-- META -->
 
             <div class="video-meta">
-
-              <span>
-                VIDEO / STORYTELLING
-              </span>
-
-              <span>
-                2026
-              </span>
-
+              <span>VIDEO / STORYTELLING</span>
+              <span>2026</span>
             </div>
 
-
-            <!-- STATS -->
 
             <div class="video-stats">
 
               <span>
-                <span class="stat-icon">
-                  ♡
-                </span>
+                <span class="stat-icon">♡</span>
                 132
               </span>
 
               <span>
-                <span class="stat-icon">
-                  ↻
-                </span>
+                <span class="stat-icon">↻</span>
                 27
               </span>
 
               <span>
-                <span class="stat-icon">
-                  ◯
-                </span>
+                <span class="stat-icon">◯</span>
                 37
               </span>
 
               <span>
-                <span class="stat-icon">
-                  ◉
-                </span>
+                <span class="stat-icon">◉</span>
                 3.8K
               </span>
 
             </div>
 
 
-            <!-- X LINK -->
-
             <div class="video-link">
-
               VIEW ON X
-
-              <span>
-                ↗
-              </span>
-
+              <span>↗</span>
             </div>
-
 
           </div>
 
         </a>
 
 
-
-        <!-- ================= VIDEO 03 ================= -->
+        <!-- VIDEO 03 -->
 
         <a
-          class="project video-project frame reveal"
+          class="project video-project frame reveal tilt-card"
           href="https://x.com/esteexbt/status/2086147692007133451"
           target="_blank"
           rel="noopener"
+          data-cursor="WATCH"
         >
 
           <span class="corner corner-tl"></span>
           <span class="corner corner-tr"></span>
           <span class="corner corner-bl"></span>
           <span class="corner corner-br"></span>
-
 
           <div class="video-visual">
 
             <img
               class="video-thumbnail"
               src="assets/late-nights.jpg"
-              alt="Estee video — Official Announcement"
+              alt="Estee video"
             >
 
-            <div class="video-play">
-              ▶
-            </div>
+            <div class="video-play">▶</div>
 
-            <div class="video-duration">
-              0:57
-            </div>
+            <div class="video-duration">0:57</div>
 
           </div>
 
 
           <div class="video-content">
 
-
-            <!-- AUTHOR -->
-
             <div class="video-author">
 
               <div class="video-avatar">
-
-                <img
-                  src="assets/profile.jpg"
-                  alt="Estee"
-                >
-
+                <img src="assets/profile.jpg" alt="Estee">
               </div>
-
 
               <div>
 
                 <div class="video-name">
-
                   Estee
-
-                  <span class="verified">
-                    ✓
-                  </span>
-
+                  <span class="verified">✓</span>
                 </div>
 
                 <div class="video-handle">
@@ -741,99 +670,65 @@
 
               </div>
 
-
-              <div class="x-badge">
-                𝕏
-              </div>
+              <div class="x-badge">𝕏</div>
 
             </div>
 
-
-            <!-- DESCRIPTION -->
 
             <div class="video-description">
-
               This is an Official Announcement that I am now a Video Content Creator.
-
             </div>
 
-
-            <!-- META -->
 
             <div class="video-meta">
-
-              <span>
-                VIDEO / CREATIVE
-              </span>
-
-              <span>
-                2026
-              </span>
-
+              <span>VIDEO / CREATIVE</span>
+              <span>2026</span>
             </div>
 
-
-            <!-- STATS -->
 
             <div class="video-stats">
 
               <span>
-                <span class="stat-icon">
-                  ♡
-                </span>
+                <span class="stat-icon">♡</span>
                 50
               </span>
 
               <span>
-                <span class="stat-icon">
-                  ↻
-                </span>
+                <span class="stat-icon">↻</span>
                 10
               </span>
 
               <span>
-                <span class="stat-icon">
-                  ◯
-                </span>
+                <span class="stat-icon">◯</span>
                 20
               </span>
 
               <span>
-                <span class="stat-icon">
-                  ◉
-                </span>
+                <span class="stat-icon">◉</span>
                 2.2K
               </span>
 
             </div>
 
 
-            <!-- X LINK -->
-
             <div class="video-link">
-
               VIEW ON X
-
-              <span>
-                ↗
-              </span>
-
+              <span>↗</span>
             </div>
-
 
           </div>
 
         </a>
 
 
-
-        <!-- ================= VIDEO 04 ================= -->
+        <!-- VIDEO 04 -->
 
         <a
-          class="project video-project frame reveal"
+          class="project video-project frame reveal tilt-card"
           href="https://x.com/esteexbt/status/2087088397621887012"
           target="_blank"
           rel="noopener"
+          data-cursor="WATCH"
         >
 
           <span class="corner corner-tl"></span>
@@ -841,53 +736,34 @@
           <span class="corner corner-bl"></span>
           <span class="corner corner-br"></span>
 
-
           <div class="video-visual">
 
             <img
               class="video-thumbnail"
               src="assets/day-in-life.jpg"
-              alt="Estee video — Official Announcement"
+              alt="Estee video"
             >
 
-            <div class="video-play">
-              ▶
-            </div>
+            <div class="video-play">▶</div>
 
-            <div class="video-duration">
-              2:06
-            </div>
+            <div class="video-duration">2:06</div>
 
           </div>
 
 
           <div class="video-content">
 
-
-            <!-- AUTHOR -->
-
             <div class="video-author">
 
               <div class="video-avatar">
-
-                <img
-                  src="assets/profile.jpg"
-                  alt="Estee"
-                >
-
+                <img src="assets/profile.jpg" alt="Estee">
               </div>
-
 
               <div>
 
                 <div class="video-name">
-
                   Estee
-
-                  <span class="verified">
-                    ✓
-                  </span>
-
+                  <span class="verified">✓</span>
                 </div>
 
                 <div class="video-handle">
@@ -896,101 +772,67 @@
 
               </div>
 
-
-              <div class="x-badge">
-                𝕏
-              </div>
+              <div class="x-badge">𝕏</div>
 
             </div>
 
-
-            <!-- DESCRIPTION -->
 
             <div class="video-description">
-
               Be Yourself Bro! Do your own thing, and don't let people's judgements play over your head.
-
             </div>
 
-
-            <!-- META -->
 
             <div class="video-meta">
-
-              <span>
-                VIDEO / STORYTELLING
-              </span>
-
-              <span>
-                2026
-              </span>
-
+              <span>VIDEO / STORYTELLING</span>
+              <span>2026</span>
             </div>
 
-
-            <!-- STATS -->
 
             <div class="video-stats">
 
               <span>
-                <span class="stat-icon">
-                  ♡
-                </span>
+                <span class="stat-icon">♡</span>
                 78
               </span>
 
               <span>
-                <span class="stat-icon">
-                  ↻
-                </span>
+                <span class="stat-icon">↻</span>
                 13
               </span>
 
               <span>
-                <span class="stat-icon">
-                  ◯
-                </span>
+                <span class="stat-icon">◯</span>
                 18
               </span>
 
               <span>
-                <span class="stat-icon">
-                  ◉
-                </span>
+                <span class="stat-icon">◉</span>
                 3.8K
               </span>
 
             </div>
 
 
-            <!-- X LINK -->
-
             <div class="video-link">
-
               VIEW ON X
-
-              <span>
-                ↗
-              </span>
-
+              <span>↗</span>
             </div>
-
 
           </div>
 
         </a>
 
-
       </div>
 
 
-      <div class="work-more">
+      <div class="work-more reveal">
 
         <a
           href="https://www.youtube.com/@esteexbt"
           target="_blank"
           rel="noopener"
-          class="see-more"
+          class="see-more magnetic"
+          data-cursor="MORE"
         >
           SEE MORE <span>↗</span>
         </a>
@@ -1000,13 +842,11 @@
     </section>
 
 
-
     <!-- ================= ABOUT ================= -->
 
     <section class="section" id="about">
 
       <div class="about-wrap">
-
 
         <div class="about-side reveal">
 
@@ -1015,7 +855,6 @@
           </div>
 
           <p class="about-copy">
-
             I'm not interested in making things that simply
             <em>look good.</em>
 
@@ -1023,7 +862,6 @@
 
             I build creative systems that make people
             <strong>feel something, understand something, or do something.</strong>
-
           </p>
 
         </div>
@@ -1031,54 +869,34 @@
 
         <div class="services reveal">
 
-          <div class="service">
+          <div class="service magnetic-row">
             <span class="service-num">01</span>
-            <span class="service-name">
-              Brand Strategy &amp; Identity
-            </span>
-            <span class="service-arrow">
-              ↗
-            </span>
+            <span class="service-name">Brand Strategy &amp; Identity</span>
+            <span class="service-arrow">↗</span>
           </div>
 
-          <div class="service">
+          <div class="service magnetic-row">
             <span class="service-num">02</span>
-            <span class="service-name">
-              Visual &amp; Graphic Design
-            </span>
-            <span class="service-arrow">
-              ↗
-            </span>
+            <span class="service-name">Visual &amp; Graphic Design</span>
+            <span class="service-arrow">↗</span>
           </div>
 
-          <div class="service">
+          <div class="service magnetic-row">
             <span class="service-num">03</span>
-            <span class="service-name">
-              Product &amp; Digital Design
-            </span>
-            <span class="service-arrow">
-              ↗
-            </span>
+            <span class="service-name">Product &amp; Digital Design</span>
+            <span class="service-arrow">↗</span>
           </div>
 
-          <div class="service">
+          <div class="service magnetic-row">
             <span class="service-num">04</span>
-            <span class="service-name">
-              Video, Motion &amp; Content
-            </span>
-            <span class="service-arrow">
-              ↗
-            </span>
+            <span class="service-name">Video, Motion &amp; Content</span>
+            <span class="service-arrow">↗</span>
           </div>
 
-          <div class="service">
+          <div class="service magnetic-row">
             <span class="service-num">05</span>
-            <span class="service-name">
-              Creative Direction
-            </span>
-            <span class="service-arrow">
-              ↗
-            </span>
+            <span class="service-name">Creative Direction</span>
+            <span class="service-arrow">↗</span>
           </div>
 
         </div>
@@ -1088,36 +906,32 @@
     </section>
 
 
-
     <!-- ================= CONTACT ================= -->
 
     <section class="section contact" id="contact">
 
-      <div class="contact-label">
+      <div class="contact-label reveal">
         GET IN TOUCH
       </div>
 
-      <h2>
-        LET'S CREATE<br>
-        <span>SOMETHING BIG.</span>
+      <h2 class="contact-title reveal-heading">
+        <span>LET'S CREATE</span><br>
+        <span class="lime-text">SOMETHING BIG.</span>
       </h2>
 
 
-      <div class="contact-row">
+      <div class="contact-row reveal">
 
         <a
-          class="contact-link"
+          class="contact-link magnetic"
           href="mailto:esteexbt@gmail.com"
+          data-cursor="EMAIL"
         >
           esteexbt@gmail.com ↗
         </a>
 
 
-        <!-- SOCIAL MEDIA LINKS -->
-
         <div class="social-links">
-
-          <!-- X -->
 
           <a
             href="https://x.com/esteexbt"
@@ -1125,6 +939,7 @@
             rel="noopener noreferrer"
             aria-label="X"
             title="X"
+            data-cursor="X"
           >
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817-5.963 6.817H1.684l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
@@ -1132,14 +947,13 @@
           </a>
 
 
-          <!-- TELEGRAM -->
-
           <a
             href="https://t.me/esteexbt"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Telegram"
             title="Telegram"
+            data-cursor="TELEGRAM"
           >
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M21.6 3.2 2.9 10.4c-1.3.5-1.3 1.2-.2 1.5l4.8 1.5 1.8 5.7c.2.6.1.9.7.9.5 0 .7-.2 1-.4.4l2.3-2.2 4.8 3.5c.9.5 1.6.3 1.8-.8l3.1-15.7c.3-1.4-.5-2-1.7-1.6ZM8.2 13.1l10.9-6.9c.5-.3.9-.1.5.2l-8.8 7.9-.3 3.3-1.3-4.5-1-.3Z"/>
@@ -1147,14 +961,13 @@
           </a>
 
 
-          <!-- DISCORD -->
-
           <a
             href="https://discord.com/users/1169989367775907904"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Discord"
             title="Discord"
+            data-cursor="DISCORD"
           >
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M19.54 5.12A16.2 16.2 0 0 0 15.5 3.86l-.5 1.02a15.2 15.2 0 0 0-5.99 0l-.5-1.02a16.3 16.3 0 0 0-4.05 1.26C1.9 9.04 1.2 12.86 1.55 16.62a16.4 16.4 0 0 0 4.96 2.52l1.2-1.63a10.1 10.1 0 0 1-1.89-.9l.46-.35c3.65 1.68 7.6 1.68 11.2 0l.47.35c-.61.36-1.24.66-1.9.9l1.2 1.63a16.4 16.4 0 0 0 4.97-2.52c.4-4.35-.68-8.13-2.68-11.5ZM8.48 14.33c-1.1 0-2-.99-2-2.2 0-1.22.88-2.2 2-2.2 1.13 0 2.02.98 2 2.2 0 1.21-.88 2.2-2 2.2Zm7.04 0c-1.1 0-2-.99-2-2.2 0-1.22.88-2.2 2-2.2 1.13 0 2.02.98 2 2.2 0 1.21-.88 2.2-2 2.2Z"/>
@@ -1162,14 +975,13 @@
           </a>
 
 
-          <!-- LINKEDIN -->
-
           <a
             href="https://www.linkedin.com/in/ogodochimbuzor/"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="LinkedIn"
             title="LinkedIn"
+            data-cursor="LINKEDIN"
           >
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V8.99h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.26 2.37 4.26 5.46v6.29ZM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14ZM3.56 20.45h3.57V8.99H3.56v11.46ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/>
@@ -1177,14 +989,13 @@
           </a>
 
 
-          <!-- WHATSAPP -->
-
           <a
             href="https://wa.link/tp6nxp"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="WhatsApp"
             title="WhatsApp"
+            data-cursor="WHATSAPP"
           >
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M20.52 3.48A11.86 11.86 0 0 0 12.08 0C5.52 0 .18 5.34.18 11.9c0 2.1.55 4.15 1.6 5.96L.08 24l6.28-1.65a11.88 11.88 0 0 0 5.72 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.47-8.43ZM12.09 21.8h-.01a9.88 9.88 0 0 1-5.03-1.38l-.36-.21-3.73.98 1-3.64-.23-.37a9.88 9.88 0 1 1 8.36 4.62Zm5.42-7.4c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.39-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.61.14-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.87 1.22 3.07c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.71.63.72.23 1.38.2 1.9.12.58-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/>
@@ -1198,7 +1009,6 @@
     </section>
 
   </main>
-
 
   <script src="js/main.js"></script>
 
