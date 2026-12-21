@@ -85,8 +85,7 @@ export const sides: Record<SideKey, Side> = {
     available: ["Open for Web3 work", "Freelance and full-time."],
     reel: {
       title: "Web3 showreel",
-      note: "Add your Web3 reel's YouTube link in site.ts to play it here.",
-      demo: true,
+      note: "Add your Web3 reel's YouTube link in site.ts to play it here.", video: "https://youtu.be/wInYoMPtfG8",
     },
     about:
       "I've been designing since 2021. These days I design the brand, build the product and cut the launch video myself, mostly for crypto teams and for my own builds like Gooplabb and Grevit.",
@@ -259,8 +258,7 @@ export const sides: Record<SideKey, Side> = {
     available: ["Available for work", "Freelance and full-time roles."],
     reel: {
       title: "Showreel",
-      note: "Add your reel's YouTube link in site.ts to play it here.",
-      demo: true,
+      note: "Add your reel's YouTube link in site.ts to play it here.", video: "https://youtu.be/wInYoMPtfG8",
     },
     about:
       "I've been designing since 2021. I led design at Rebirth Odyssey for a year, and I work with startups and businesses on brand identity, product design and motion graphics.",
