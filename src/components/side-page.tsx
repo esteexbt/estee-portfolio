@@ -233,12 +233,22 @@ export function SidePage({ sideKey }: { sideKey: SideKey }) {
     {
       key: "names",
       node: (
-        <At x={0.5} y={0.5} w="min(1100px, 88vw)" className="text-center">
+        <At x={0.5} y={0.5} w="100vw" className="text-center">
           <Label className="justify-center">Worked on</Label>
-          <div className="s-names flex flex-wrap items-center justify-center gap-x-[3.4vw] gap-y-2 font-semibold tracking-[-0.04em]">
-            {side.workedOn.map((n) => (
-              <Words key={n} text={n} />
-            ))}
+          {/* One straight line of names that keeps sliding sideways, with soft edges. */}
+          <div className="names-marquee s-names overflow-hidden font-semibold tracking-[-0.04em]">
+            <div className="names-track flex w-max items-center">
+              {[0, 1].map((copy) => (
+                <div key={copy} className="flex shrink-0 items-center" aria-hidden={copy === 1}>
+                  {side.workedOn.map((n) => (
+                    <span key={n} className="flex items-center whitespace-nowrap">
+                      <Words text={n} />
+                      <span className="mx-[2.2vw] inline-block size-[0.22em] rounded-full bg-[var(--hot)]" />
+                    </span>
+                  ))}
+                </div>
+              ))}
+            </div>
           </div>
         </At>
       ),

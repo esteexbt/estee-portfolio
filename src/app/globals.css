@@ -527,7 +527,7 @@ body {
   line-height: 1.15;
 }
 .scene-stage .s-names {
-  font-size: min(4.2vw, 8svh, 64px);
+  font-size: min(6vw, 11svh, 96px);
 }
 .s-sentence {
   font-size: clamp(30px, 5.4vw, 80px);
@@ -754,4 +754,27 @@ body::-webkit-scrollbar,
 .rail-fade-l.rail-fade-r {
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
   mask-image: linear-gradient(90deg, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
+}
+
+/* "Worked on": one line of names sliding sideways forever, soft at both edges */
+.names-marquee {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+}
+.names-track {
+  animation: names-slide 38s linear infinite;
+  will-change: transform;
+}
+@keyframes names-slide {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+.scene-screen:not(.on) .names-track {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .names-track {
+    animation: none;
+  }
 }
