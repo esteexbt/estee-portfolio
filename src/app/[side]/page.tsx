@@ -10,7 +10,7 @@ export function generateStaticParams() {
 export async function generateMetadata(props: PageProps<"/[side]">): Promise<Metadata> {
   const s = getSide((await props.params).side);
   if (!s) return {};
-  return { title: `${s.fullName}: brands, products and motion`, description: s.intro };
+  return { title: s.fullName, description: s.intro };
 }
 
 export default async function Page(props: PageProps<"/[side]">) {
