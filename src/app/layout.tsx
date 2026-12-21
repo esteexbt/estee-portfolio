@@ -6,7 +6,7 @@ import "@fontsource-variable/newsreader/opsz-italic.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Estee / Chimbuzor: brands, products and motion",
+  title: "Estee",
   description: "Portfolio of Estee (Web3) and Chimbuzor Ogodo (Web2): brand identity, products and motion graphics.",
 };
 
