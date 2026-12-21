@@ -12,6 +12,7 @@ import { Scene, Words, type Screen } from "@/components/scene";
 import { BlurFade } from "@/components/ui/blur-fade";
 import { getMedia, youtubeId } from "@/lib/media";
 import { sides, type Project, type SideKey } from "@/content/site";
+import { logos } from "@/content/logos";
 
 export function ReelFallback({ title }: { title: string }) {
   return (
@@ -40,7 +41,8 @@ export function Footer({ sideKey }: { sideKey: SideKey }) {
         <div className="grid gap-10 md:grid-cols-[1.3fr_repeat(3,1fr)]">
           <div>
             <div className="flex items-center gap-2 text-[19px] font-semibold tracking-[-0.03em]">
-              <span className="grid size-7 place-items-center rounded-full bg-primary text-[12px] font-bold text-primary-foreground">{side.name[0]}</span>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={side.photo} alt={side.photoAlt} width={28} height={28} loading="lazy" decoding="async" className="size-7 rounded-full object-cover object-center" />
               {side.fullName}
             </div>
             <p className="mt-3 max-w-[280px] text-[14.5px] leading-relaxed text-muted-foreground">{side.intro}</p>
@@ -233,22 +235,30 @@ export function SidePage({ sideKey }: { sideKey: SideKey }) {
     {
       key: "names",
       node: (
-        <At x={0.5} y={0.5} w="100vw" className="text-center">
+        <At x={0.5} y={0.5} w="min(1240px, 92vw)" className="text-center">
           <Label className="justify-center">Worked on</Label>
-          {/* One straight line of names that keeps sliding sideways, with soft edges. */}
-          <div className="names-marquee s-names overflow-hidden font-semibold tracking-[-0.04em]">
-            <div className="names-track flex w-max items-center">
-              {[0, 1].map((copy) => (
-                <div key={copy} className="flex shrink-0 items-center" aria-hidden={copy === 1}>
-                  {side.workedOn.map((n) => (
-                    <span key={n} className="flex items-center whitespace-nowrap">
-                      <Words text={n} />
-                      <span className="mx-[2.2vw] inline-block size-[0.22em] rounded-full bg-[var(--hot)]" />
-                    </span>
-                  ))}
+          <div className="logo-grid mt-2 flex flex-wrap justify-center gap-3">
+            {side.workedOn.map((n) => {
+              const l = logos[n] ?? {};
+              const inner = l.src ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={l.src} alt={n} loading="lazy" decoding="async" className="max-h-[58%] object-contain" style={{ width: `${(l.w ?? 0.5) * 100}%` }} />
+              ) : (
+                <span className="px-3 text-[clamp(15px,1.35vw,20px)] font-semibold tracking-[-0.03em] text-[#141414]">{n}</span>
+              );
+              const cls = "logo-card grid place-items-center overflow-hidden rounded-[18px]";
+              const style = l.bg ? { background: l.bg } : undefined;
+              const proj = l.slug && side.projects.find((p) => p.slug === l.slug);
+              return proj ? (
+                <Link key={n} href={`/${sideKey}/work/${proj.slug}`} aria-label={`${n}: see the project`} className={`${cls} logo-card-link`} style={style}>
+                  {inner}
+                </Link>
+              ) : (
+                <div key={n} className={cls} style={style}>
+                  {inner}
                 </div>
-              ))}
-            </div>
+              );
+            })}
           </div>
         </At>
       ),

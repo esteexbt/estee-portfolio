@@ -1,7 +1,7 @@
 // The hero, after the "Rolling" reference: a centred intro with a wall of work on each edge.
 // The walls are drawn by CurvedWall, which bends the pictures themselves into a C. Phones get
 // two simple rows of work under the intro instead.
-import { ArrowRight, Video } from "lucide-react";
+import { ArrowRight, Mail, Send } from "lucide-react";
 import Link from "next/link";
 import { Media, kindFor, type ArtKind } from "@/components/art";
 import { InViewClass } from "@/components/fx";
@@ -35,6 +35,19 @@ function tilesFor(side: Side, col: number, count: number): Tile[] {
   });
 }
 
+// The icon that matches where the first button goes: the X mark, a mail icon or Telegram.
+function ContactIcon({ href }: { href: string }) {
+  if (/^https?:\/\/(www\.)?(x|twitter)\.com/.test(href))
+    return (
+      <svg viewBox="0 0 24 24" className="size-[15px]" fill="currentColor" aria-hidden>
+        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.45-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77Z" />
+      </svg>
+    );
+  if (href.startsWith("mailto:")) return <Mail className="size-4" />;
+  if (href.includes("t.me")) return <Send className="size-4" />;
+  return <ArrowRight className="size-4" />;
+}
+
 export function WallsHero({ side }: { side: Side }) {
   const first = side.contact[0];
   // Every real project image on this side, for the curved walls.
@@ -61,7 +74,7 @@ export function WallsHero({ side }: { side: Side }) {
         </h1>
         <div className="mt-6 flex flex-wrap items-center justify-center gap-2">
           <Link href={first.href} target={first.href.startsWith("http") ? "_blank" : undefined} rel="noreferrer" className="pill pill-dark">
-            <Video className="size-4 fill-[#ffd23f] text-[#ffd23f]" />
+            <ContactIcon href={first.href} />
             {first.label}
           </Link>
           <Link href="#contact" className="pill pill-light">
