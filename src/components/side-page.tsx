@@ -143,6 +143,22 @@ function Tile({ c, ratio = 4 / 3 }: { c: CardData; ratio?: number }) {
 
 const TOOLS = [PenTool, Type, Layers, MousePointer2, Sparkles, Zap, Palette, Play, Code2, Clapperboard];
 
+/** Splits items into the fewest rows that fit `max` across, with row sizes as even as they can be
+ *  (bigger rows first), so a last row never holds one lonely card: 7 at 6 across is 4 + 3. */
+function evenRows<T>(items: T[], max: number): T[][] {
+  const rows = Math.max(1, Math.ceil(items.length / max));
+  const base = Math.floor(items.length / rows);
+  const extra = items.length % rows;
+  const out: T[][] = [];
+  let i = 0;
+  for (let r = 0; r < rows; r++) {
+    const size = base + (r < extra ? 1 : 0);
+    out.push(items.slice(i, i + size));
+    i += size;
+  }
+  return out;
+}
+
 export function SidePage({ sideKey }: { sideKey: SideKey }) {
   const side = sides[sideKey];
   const other = sides[sideKey === "estee" ? "chimbuzor" : "estee"];
@@ -235,31 +251,41 @@ export function SidePage({ sideKey }: { sideKey: SideKey }) {
     {
       key: "names",
       node: (
-        <At x={0.5} y={0.5} w="min(1240px, 92vw)" className="text-center">
-          <Label className="justify-center">Worked on</Label>
-          <div className="logo-grid mt-2 flex flex-wrap justify-center gap-3">
-            {side.workedOn.map((n) => {
-              const l = logos[n] ?? {};
-              const inner = l.src ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={l.src} alt={n} loading="lazy" decoding="async" className="max-h-[58%] object-contain" style={{ width: `${(l.w ?? 0.5) * 100}%` }} />
-              ) : (
-                <span className="px-3 text-[clamp(15px,1.35vw,20px)] font-semibold tracking-[-0.03em] text-[#141414]">{n}</span>
-              );
-              const cls = "logo-card grid place-items-center overflow-hidden rounded-[18px]";
-              const style = l.bg ? { background: l.bg } : undefined;
-              const proj = l.slug && side.projects.find((p) => p.slug === l.slug);
-              return proj ? (
-                <Link key={n} href={`/${sideKey}/work/${proj.slug}`} aria-label={`${n}: see the project`} className={`${cls} logo-card-link`} style={style}>
-                  {inner}
-                </Link>
-              ) : (
-                <div key={n} className={cls} style={style}>
-                  {inner}
+        <At x={0.5} y={0.5} w="min(1180px, 90vw)" className="text-center">
+          <Label className="justify-center">Brands I&apos;ve worked with</Label>
+          {/* One layout per screen size (6, 4 or 3 across at most), each split evenly across its rows */}
+          {[6, 4, 3].map((max) => {
+            const rows = evenRows(side.workedOn, max);
+            return (
+            <div key={max} className={`logo-grid logo-grid-${max} mt-3 flex-col gap-3.5`} style={{ "--per": rows[0]?.length ?? 1 } as CSSProperties}>
+              {rows.map((row, ri) => (
+                <div key={ri} className="flex justify-center gap-3.5">
+                  {row.map((n) => {
+                    const l = logos[n] ?? {};
+                    const inner = l.src ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={l.src} alt={n} loading="lazy" decoding="async" className="max-h-[58%] object-contain" style={{ width: `${(l.w ?? 0.5) * 100}%` }} />
+                    ) : (
+                      <span className="logo-name px-3 leading-tight font-semibold tracking-[-0.03em] text-[#141414]">{n}</span>
+                    );
+                    const cls = "logo-card grid place-items-center overflow-hidden rounded-[18px]";
+                    const style = l.bg ? { background: l.bg } : undefined;
+                    const proj = l.slug && side.projects.find((p) => p.slug === l.slug);
+                    return proj ? (
+                      <Link key={n} href={`/${sideKey}/work/${proj.slug}`} aria-label={`${n}: see the project`} className={`${cls} logo-card-link`} style={style}>
+                        {inner}
+                      </Link>
+                    ) : (
+                      <div key={n} className={cls} style={style}>
+                        {inner}
+                      </div>
+                    );
+                  })}
                 </div>
-              );
-            })}
-          </div>
+              ))}
+            </div>
+            );
+          })}
         </At>
       ),
     },

@@ -5,7 +5,7 @@ import type { CSSProperties, ReactNode } from "react";
 
 export type ArtKind = "site" | "dash" | "poster" | "phone" | "brand" | "mesh";
 const KINDS: ArtKind[] = ["site", "dash", "poster", "phone", "brand", "mesh"];
-const HUES = ["#ff5b2e", "#5b5bff", "#b6f25e", "#ffd23f", "#ff7ac6", "#2ee6c5", "#8b5cf6", "#ff9f1c"];
+const HUES = ["#ff5b2e", "#5b5bff", "#c0844f", "#ffd23f", "#ff7ac6", "#2ee6c5", "#8b5cf6", "#ff9f1c"];
 const FONT = "var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif";
 
 function hash(s: string) {
