@@ -1,0 +1,757 @@
+@import "tailwindcss";
+
+/* One calm system, two moods. Each side sets data-side on its wrapper.
+   The shadcn-style tokens (--background, --primary ...) feed the library components. */
+:root,
+[data-side="chimbuzor"] {
+  --background: #ffffff;
+  --foreground: #141414;
+  --muted-foreground: #6b6a66;
+  --border: rgba(0, 0, 0, 0.08);
+  --primary: #141414;
+  --primary-foreground: #ffffff;
+  --secondary: #f0efeb;
+  --secondary-foreground: #141414;
+  --accent: #a35a1f; /* warm amber from the photo backdrop, for clickable text */
+  --glass: rgba(255, 255, 255, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.95);
+  --glow: rgba(205, 140, 80, 0.28);
+  --ghost: rgba(20, 20, 20, 0.045);
+  --shadow: 0 18px 40px rgba(40, 30, 20, 0.1);
+  --smooth-900: #2a2a2a;
+}
+[data-side="estee"] {
+  --background: #0a0a0a;
+  --foreground: #f2f2ee;
+  --muted-foreground: #8f8f89;
+  --border: rgba(255, 255, 255, 0.09);
+  --primary: #b6f25e; /* lime from the duck background */
+  --primary-foreground: #0a0a0a;
+  --secondary: #1a1a1a;
+  --secondary-foreground: #f2f2ee;
+  --accent: #b6f25e;
+  --glass: rgba(255, 255, 255, 0.06);
+  --glass-border: rgba(255, 255, 255, 0.13);
+  --glow: rgba(140, 220, 60, 0.18);
+  --ghost: rgba(182, 242, 94, 0.06);
+  --shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+  --smooth-900: #c8f57e;
+}
+/* Tailwind's --color-* theme vars resolve once on :root. Library parts that read
+   them directly (like SmoothButton) need them re-pointed per side. */
+[data-side] {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-smooth-900: var(--smooth-900);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-smooth-900: var(--smooth-900);
+  --color-destructive: #e5484d;
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-pixel-square: var(--font-geist-pixel-square);
+  --font-pixel-grid: var(--font-geist-pixel-grid);
+  --font-pixel-circle: var(--font-geist-pixel-circle);
+  --font-pixel-triangle: var(--font-geist-pixel-triangle);
+  --font-pixel-line: var(--font-geist-pixel-line);
+}
+
+* {
+  border-color: var(--border);
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px;
+}
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+::selection {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+.glass {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(16px) saturate(1.3);
+  -webkit-backdrop-filter: blur(16px) saturate(1.3);
+  box-shadow: var(--shadow);
+}
+/* The serif is kept only for the big hero headline (.display). Words that used the italic serif
+   elsewhere now read in the same clean sans as the rest. */
+.serif-i {
+  font-family: inherit;
+  font-style: normal;
+}
+/* 8bitcn's retro class, pointed at Geist Pixel instead of Press Start 2P */
+.retro {
+  font-family: var(--font-geist-pixel-square), ui-monospace, monospace;
+  letter-spacing: 0.04em;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Hero, matched to the Mindly reference */
+.display {
+  font-family: "Newsreader Variable", Georgia, serif;
+  font-weight: 500;
+  font-optical-sizing: auto;
+}
+.side-card {
+  background: var(--card);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 24px 60px -18px rgba(0, 0, 0, 0.22), 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+.band-panel {
+  background: var(--panel);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.35);
+  color: var(--foreground);
+  will-change: transform, opacity;
+  contain: layout;
+}
+.band-tile {
+  background: var(--tile);
+}
+[data-side="chimbuzor"] {
+  --card: #ffffff;
+  --panel: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(250, 249, 246, 0.82));
+  --tile: linear-gradient(160deg, #ebe8e1, #d9d4ca);
+}
+[data-side="estee"] {
+  --card: #141414;
+  --panel: linear-gradient(135deg, rgba(38, 38, 38, 0.96), rgba(20, 20, 20, 0.88));
+  --tile: linear-gradient(160deg, #22301a, #121a0d);
+}
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.spin-slow {
+  animation: spin-slow 22s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .spin-slow {
+    animation: none;
+  }
+}
+
+/* Hero sizing: everything follows the screen's height (u = 1% of it), so the whole hero,
+   face included, fits in one screen like the reference. Phones keep their own sizes. */
+:root {
+  --u: min(1svh, 0.68vw);
+}
+@media (min-width: 640px) {
+  .hero {
+    height: 100svh;
+    min-height: 560px;
+  }
+  .hero-text {
+    padding-top: calc(var(--u) * 12.5);
+  }
+  .hero-h1 {
+    font-size: calc(var(--u) * 8.6);
+  }
+  .hero-intro {
+    margin-top: calc(var(--u) * 2.2);
+    max-width: calc(var(--u) * 46);
+    font-size: max(13px, calc(var(--u) * 1.75));
+  }
+  .hero-btns {
+    margin-top: calc(var(--u) * 3);
+  }
+  .hero-btn {
+    height: max(34px, calc(var(--u) * 4.8));
+    padding-inline: max(14px, calc(var(--u) * 2.4));
+    font-size: max(13px, calc(var(--u) * 1.6));
+  }
+  .hero-stage {
+    margin-top: calc(var(--u) * 0.6);
+  }
+  .hero-card {
+    width: calc(var(--u) * 21);
+    padding: calc(var(--u) * 2.3);
+    border-radius: calc(var(--u) * 3);
+  }
+  .hero-card b {
+    margin-top: calc(var(--u) * 2.4);
+    font-size: max(13px, calc(var(--u) * 2.05));
+  }
+  .hero-card small {
+    margin-top: calc(var(--u) * 1);
+    font-size: max(11px, calc(var(--u) * 1.5));
+  }
+  .hero-card .hc-ic {
+    width: calc(var(--u) * 4.4);
+    height: calc(var(--u) * 4.4);
+  }
+  .hero-badge {
+    top: 17%;
+    width: calc(var(--u) * 9);
+    height: calc(var(--u) * 9);
+  }
+  .hero-note {
+    font-size: max(11px, calc(var(--u) * 1.55));
+  }
+  .nav-u {
+    padding-block: calc(var(--u) * 2.2);
+  }
+  .nav-logo {
+    font-size: max(15px, calc(var(--u) * 2.2));
+  }
+  .nav-pill a {
+    height: max(28px, calc(var(--u) * 3.9));
+    padding-inline: max(10px, calc(var(--u) * 1.8));
+    font-size: max(12px, calc(var(--u) * 1.45));
+  }
+}
+
+/* Wide screens: a split hero. Text on the left, the photo large on the right with the band around the head. */
+@media (min-width: 1024px) {
+  .hero-text {
+    position: absolute;
+    left: 9vw;
+    top: 52%;
+    transform: translateY(-50%);
+    margin: 0;
+    padding: 0;
+    max-width: 48vw;
+    text-align: left;
+  }
+  .hero-h1 {
+    font-size: min(calc(var(--u) * 8.4), 4.1vw);
+  }
+  .hero-intro {
+    margin-left: 0;
+    margin-right: 0;
+    max-width: calc(var(--u) * 52);
+  }
+  .hero-btns {
+    justify-content: flex-start;
+  }
+  .hero-stage {
+    position: absolute;
+    right: 0;
+    top: calc(var(--u) * 9);
+    bottom: 0;
+    width: 50vw;
+    margin: 0;
+  }
+  .hero-badge {
+    top: 16%;
+    left: 9vw;
+    right: auto;
+  }
+  .hero-card-l {
+    left: 40vw;
+    top: auto;
+    bottom: 9%;
+  }
+  .hero-card-r {
+    right: 3vw;
+    top: auto;
+    bottom: 11%;
+  }
+  .hero-note-l {
+    bottom: 8%;
+  }
+  .hero-note-r {
+    display: none;
+  }
+}
+
+/* ---------- Full site design 2 (Dec 21): "Rolling" hero + the Pallet Ross scroll story ---------- */
+[data-side="chimbuzor"] {
+  --hot: #ff6b2c; /* bubbles, the reel card, Popular */
+  --tick: #e8ff6b; /* the moving text band */
+  --line2: #9e1b32; /* the coloured middle line of the showcase headline */
+  --pop: #7b5cff; /* View all */
+  --foot: #f2f2f0;
+  --folder: #111111;
+}
+[data-side="estee"] {
+  --hot: #b6f25e;
+  --tick: #b6f25e;
+  --line2: #b6f25e;
+  --pop: #8b6dff;
+  --foot: #131313;
+  --folder: #1b1b1b;
+}
+.site-nav {
+  background: color-mix(in srgb, var(--background) 72%, transparent);
+  backdrop-filter: blur(14px) saturate(1.4);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+}
+
+/* Pills: the buttons inside the hero and the story (same 44px height as every button) */
+.pill {
+  display: inline-flex;
+  height: 44px;
+  align-items: center;
+  gap: 8px;
+  border-radius: 999px;
+  padding: 0 20px;
+  font-size: 15px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+.pill:hover {
+  transform: translateY(-1px);
+}
+.pill-dark {
+  background: #111;
+  color: #fff;
+}
+[data-side="estee"] .pill-dark {
+  background: var(--primary);
+  color: #0a0a0a;
+}
+[data-side="estee"] .pill-dark svg {
+  fill: #0a0a0a;
+  color: #0a0a0a;
+}
+.pill-light {
+  background: var(--secondary);
+  color: var(--foreground);
+}
+.pill-pop {
+  background: var(--pop);
+  color: #fff;
+}
+
+/* The tiny "Available" bubble on the profile photo, like TikTok's */
+.hero-badge-mini {
+  bottom: -7px;
+  height: 17px;
+  font-size: 9.5px;
+  background: var(--background);
+  color: var(--foreground);
+  box-shadow: 0 0 0 2px var(--background), 0 4px 10px -4px rgba(0, 0, 0, 0.35);
+}
+.nav-pill {
+  height: 44px;
+}
+
+/* Hero */
+.walls-hero {
+  min-height: 100svh;
+}
+.hero-avatar {
+  width: clamp(84px, calc(var(--u) * 13.5), 128px);
+  height: clamp(84px, calc(var(--u) * 13.5), 128px);
+  box-shadow: 0 0 0 5px var(--background), 0 10px 30px -8px rgba(0, 0, 0, 0.35);
+}
+.hero-title {
+  font-size: 34px;
+}
+@media (min-width: 640px) {
+  .hero-title {
+    font-size: max(36px, min(calc(var(--u) * 7.6), 84px));
+  }
+}
+@media (min-width: 768px) {
+  .walls-hero {
+    height: 100svh;
+    min-height: 600px;
+  }
+}
+.walls {
+  perspective: 50vw; /* P in walls-hero.tsx */
+  perspective-origin: 50% 50%;
+}
+.wall-col {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  height: 98svh;
+  margin-top: -49svh;
+  overflow: hidden;
+  transform-origin: 50% 50%;
+  backface-visibility: hidden;
+}
+.wall-in {
+  height: 100%;
+  animation: wall-in 1.3s cubic-bezier(0.2, 0.85, 0.25, 1) both;
+}
+.wall-in-r {
+  animation-name: wall-in-r;
+}
+@keyframes wall-in {
+  from {
+    transform: translate3d(0, 85svh, 0) rotate(9deg);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+}
+@keyframes wall-in-r {
+  from {
+    transform: translate3d(0, 85svh, 0) rotate(-9deg);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+}
+.wall-track {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55vw;
+  animation: wall-roll 50s linear infinite;
+  will-change: transform;
+}
+.wall-tile {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 0.55vw;
+  background: var(--secondary);
+  flex-shrink: 0;
+}
+@keyframes wall-roll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, calc(-50% - 0.275vw), 0);
+  }
+}
+/* A soft wash where the wall turns away toward the middle, like the reference. The bend itself
+   comes from the 3D columns, not from this. */
+.walls-fade {
+  z-index: 30;
+  background: linear-gradient(90deg, transparent 13vw, color-mix(in srgb, var(--background) 55%, transparent) 19vw, var(--background) 23vw, var(--background) calc(100% - 23vw), color-mix(in srgb, var(--background) 55%, transparent) calc(100% - 19vw), transparent calc(100% - 13vw));
+}
+.mrow-track {
+  animation: mrow 38s linear infinite;
+}
+@keyframes mrow {
+  to {
+    transform: translate3d(calc(-50% - 5px), 0, 0);
+  }
+}
+.walls-hero:not(.walls-on) .wall-track,
+.walls-hero:not(.walls-on) .mrow-track {
+  animation-play-state: paused;
+}
+
+/* Bubbles */
+.bubble {
+  background: var(--hot);
+  color: #0a0a0a;
+  box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.35);
+}
+
+/* Reel card */
+.reel-card {
+  background: var(--hot);
+  aspect-ratio: 16 / 9;
+}
+@media (min-width: 768px) {
+  .reel-card {
+    aspect-ratio: 16 / 7;
+  }
+}
+.reel-photo {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 30%);
+  mask-image: linear-gradient(90deg, transparent, #000 30%);
+}
+
+/* The scroll story */
+.scene-card {
+  box-shadow: 0 14px 28px -14px rgba(0, 0, 0, 0.42);
+  will-change: transform, opacity;
+  contain: layout paint;
+  background: var(--secondary);
+}
+[data-side="estee"] .scene-card {
+  outline: 1px solid rgba(255, 255, 255, 0.1);
+  outline-offset: -1px;
+}
+.scene-screen {
+  will-change: transform;
+}
+.h2 {
+  font-size: clamp(32px, 4.2vw, 58px);
+}
+.h2-lg {
+  font-size: clamp(36px, 5vw, 72px);
+}
+.scene-stage .s-at {
+  position: absolute;
+  left: calc(var(--x) * 100%);
+  top: calc(var(--y) * 100%);
+  width: var(--w);
+  transform: translate(-50%, -50%);
+}
+.scene-stage .s-left {
+  transform: translate(0, -50%);
+}
+.scene-stage .s-h2 {
+  font-size: min(4.2vw, 7.6svh, 60px);
+}
+.s-h1 {
+  font-size: clamp(36px, 5vw, 68px);
+}
+.scene-stage .s-h1 {
+  font-size: min(4.8vw, 8.8svh, 70px);
+}
+.s-p {
+  font-size: 15.5px;
+  line-height: 1.55;
+}
+.s-names {
+  font-size: clamp(28px, 4.2vw, 64px);
+  line-height: 1.15;
+}
+.scene-stage .s-names {
+  font-size: min(4.2vw, 8svh, 64px);
+}
+.s-sentence {
+  font-size: clamp(30px, 5.4vw, 80px);
+  line-height: 1.24;
+}
+.scene-stage .s-sentence {
+  font-size: min(5.4vw, 10.5svh, 84px);
+}
+.s-gap-row {
+  display: grid;
+  grid-template-columns: 1fr calc(min(15vw, 30svh) * 0.42 + 2.6vw) 1fr;
+  align-items: center;
+}
+.s-about {
+  font-size: clamp(15px, 1.15vw, 18px);
+}
+.words span {
+  color: color-mix(in srgb, var(--foreground) 20%, transparent);
+  transition: color 0.5s ease;
+}
+.on .words span {
+  color: var(--foreground);
+}
+.on .words-accent span {
+  color: var(--line2);
+}
+/* The folder on the last screen; the cards drop into it */
+.s-folder {
+  display: none;
+}
+.scene-stage .s-folder {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  left: 50%;
+  width: 45%;
+  top: 19%;
+  bottom: 4%;
+}
+.s-folder-tabs {
+  display: flex;
+  gap: 4px;
+}
+.s-tab {
+  display: inline-flex;
+  height: 38px;
+  align-items: center;
+  border-radius: 14px 14px 0 0;
+  padding: 0 18px;
+  font-size: 14px;
+  font-weight: 500;
+  background: var(--secondary);
+  color: var(--muted-foreground);
+}
+.s-tab-on {
+  background: var(--folder);
+  color: #fff;
+}
+.s-folder-body {
+  flex: 1;
+  border-radius: 0 26px 26px 26px;
+  background: var(--folder);
+  box-shadow: var(--shadow);
+}
+[data-side="estee"] .s-folder-body,
+[data-side="estee"] .s-tab-on {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+/* Phones and reduced motion: the same screens, one after another */
+.scene-still-screen {
+  padding: 72px clamp(16px, 4vw, 48px) 8px;
+}
+.scene-still .s-at {
+  margin-bottom: 18px;
+}
+.scene-still .s-deco {
+  display: none;
+}
+
+/* Work rows */
+.drift-track {
+  animation: mrow 60s linear infinite;
+}
+section:not(.rows-on) .drift-track {
+  animation-play-state: paused;
+}
+.story-card {
+  background: var(--card);
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+.story-card:hover {
+  box-shadow: var(--shadow);
+  transform: translateY(-3px);
+}
+
+/* Ways to work */
+.way-card {
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+.way-pop {
+  background: var(--hot);
+  color: #0a0a0a;
+  border-color: transparent;
+}
+@media (min-width: 640px) {
+  .way-0 {
+    transform: rotate(-5deg) translate(14px, 18px);
+  }
+  .way-1 {
+    position: relative;
+    z-index: 2;
+    transform: scale(1.04);
+  }
+  .way-2 {
+    transform: rotate(5deg) translate(-14px, 18px);
+  }
+}
+
+/* Band and pile */
+.ticker {
+  background: var(--tick);
+}
+.ticker-track {
+  animation: ticker 32s linear infinite;
+}
+@keyframes ticker {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+section:not(.band-on) .ticker-track {
+  animation-play-state: paused;
+}
+.pile-item {
+  opacity: 0;
+}
+.band-on .pile-item {
+  animation: drop 0.9s cubic-bezier(0.3, 1.35, 0.5, 1) both;
+}
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -220px, 0) rotate(0deg);
+  }
+  20% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, calc(-1 * var(--lift)), 0) rotate(var(--r));
+  }
+}
+
+/* Footer */
+.site-foot {
+  background: var(--foot);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wall-track,
+  .wall-in,
+  .mrow-track,
+  .drift-track,
+  .ticker-track {
+    animation: none;
+  }
+  .pile-item,
+  .band-on .pile-item {
+    animation: none;
+    opacity: 1;
+    transform: translate3d(0, calc(-1 * var(--lift)), 0) rotate(var(--r));
+  }
+}
+
+/* No browser scrollbars anywhere: the page has its own thin progress line, and rows of cards
+   have arrows, a progress line and drag. Scrolling itself still works everywhere. */
+html,
+body,
+* {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+*::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+.page-progress {
+  background: color-mix(in srgb, var(--foreground) 10%, transparent);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.page-progress-on {
+  opacity: 1;
+}
+.rail {
+  cursor: grab;
+  user-select: none;
+  --fade: clamp(16px, 4vw, 48px);
+}
+.rail.rail-drag {
+  cursor: grabbing;
+  scroll-snap-type: none;
+  user-select: none;
+}
+.rail.rail-drag a {
+  pointer-events: none;
+}
+.rail img {
+  -webkit-user-drag: none;
+  user-select: none;
+}
+.rail-fade-l {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--fade));
+  mask-image: linear-gradient(90deg, transparent, #000 var(--fade));
+}
+.rail-fade-r {
+  -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - var(--fade)), transparent);
+  mask-image: linear-gradient(90deg, #000 calc(100% - var(--fade)), transparent);
+}
+.rail-fade-l.rail-fade-r {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
+}

@@ -1,0 +1,43 @@
+import fs from "node:fs";
+import path from "node:path";
+import { imageSize } from "image-size";
+
+// Looks for files you dropped into public/assets/projects/<slug>/
+const root = path.join(process.cwd(), "public", "assets", "projects");
+const imgExt = [".jpg", ".jpeg", ".png", ".webp", ".gif"];
+
+export type Media = { cover?: string; loop?: string; screens: string[] };
+
+export function getMedia(slug: string): Media {
+  const dir = path.join(root, slug);
+  let files: string[] = [];
+  try {
+    files = fs.readdirSync(dir);
+  } catch {
+    return { screens: [] };
+  }
+  const url = (f: string) => `/assets/projects/${slug}/${f}`;
+  const cover = files.find((f) => f.startsWith("cover") && imgExt.includes(path.extname(f).toLowerCase()));
+  const loop = files.find((f) => f.startsWith("loop") && [".mp4", ".webm"].includes(path.extname(f).toLowerCase()));
+  const screens = files
+    .filter((f) => f.startsWith("screen") && imgExt.includes(path.extname(f).toLowerCase()))
+    .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))
+    .map(url);
+  return { cover: cover && url(cover), loop: loop && url(loop), screens };
+}
+
+export function youtubeId(link?: string) {
+  if (!link) return null;
+  const m = link.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);
+  return m ? m[1] : null;
+}
+
+// Width / height of an image in /public, read at build time, so layouts can keep the photo's true shape.
+export function photoRatio(src: string) {
+  try {
+    const { width, height } = imageSize(fs.readFileSync(path.join(process.cwd(), "public", src)));
+    return width && height ? width / height : 1;
+  } catch {
+    return 1;
+  }
+}
