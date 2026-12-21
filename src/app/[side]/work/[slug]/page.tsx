@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { Nav } from "@/components/nav";
 import { PageProgress } from "@/components/fx";
+import { iconsFor } from "@/lib/icons";
 import { Footer, ReelFallback } from "@/components/side-page";
 import { Btn } from "@/components/btn";
 import { StatusBadge } from "@/components/bits";
@@ -29,7 +30,7 @@ async function load(props: PageProps<"/[side]/work/[slug]">) {
 
 export async function generateMetadata(props: PageProps<"/[side]/work/[slug]">): Promise<Metadata> {
   const d = await load(props);
-  return d ? { title: `${d.p.name}: ${d.s.fullName}`, description: d.p.summary } : {};
+  return d ? { title: `${d.p.name}: ${d.s.fullName}`, description: d.p.summary, icons: iconsFor(d.s.key) } : {};
 }
 
 export default async function ProjectPage(props: PageProps<"/[side]/work/[slug]">) {
