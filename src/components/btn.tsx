@@ -22,7 +22,7 @@ export function Btn({ href, children, outline, className = "" }: { href: string;
 // Clickable text gets the side's accent colour so it reads as a link.
 export function TextLink({ href, children }: { href: string; children: ReactNode }) {
   const external = /^(https?:|mailto:)/.test(href);
-  const cls = "font-medium text-accent underline-offset-4 hover:underline";
+  const cls = "tap font-medium text-accent underline-offset-4 hover:underline";
   return external ? (
     <a href={href} className={cls} target="_blank" rel="noreferrer">
       {children}

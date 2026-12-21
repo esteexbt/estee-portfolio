@@ -364,7 +364,7 @@ body {
   box-shadow: 0 0 0 5px var(--background), 0 10px 30px -8px rgba(0, 0, 0, 0.35);
 }
 .hero-title {
-  font-size: 34px;
+  font-size: min(34px, 8.2vw); /* each headline line stays on one line, even on a 320px phone */
 }
 @media (min-width: 640px) {
   .hero-title {
@@ -791,7 +791,16 @@ body::-webkit-scrollbar,
   border-color: rgba(255, 255, 255, 0.22);
 }
 .logo-name {
-  font-size: clamp(13px, calc(var(--cw) * 0.075), 22px);
+  font-size: clamp(12.5px, calc(var(--cw) * 0.075), 22px);
+}
+@media (max-width: 640px) {
+  .logo-grid {
+    --cw: calc((min(1180px, 90vw) - (var(--per) - 1) * 10px) / var(--per));
+    gap: 10px;
+  }
+  .logo-grid > div {
+    gap: 10px;
+  }
 }
 .logo-card-link:hover {
   transform: translateY(-3px);
@@ -800,4 +809,22 @@ body::-webkit-scrollbar,
 }
 [data-side="estee"] .logo-card-link:hover {
   border-color: rgba(255, 255, 255, 0.4);
+}
+
+/* Touch screens: small text links and the nav pills get a 44px tap area without changing how they look */
+@media (pointer: coarse) {
+  .tap,
+  .nav-pill {
+    position: relative;
+  }
+  .tap::after,
+  .nav-pill::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: max(100%, 44px);
+    height: max(100%, 44px);
+    transform: translate(-50%, -50%);
+  }
 }

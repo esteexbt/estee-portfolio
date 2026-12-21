@@ -57,6 +57,11 @@ function stepped(p: number) {
 
 export type Screen = { key: string; node: ReactNode };
 
+// On phones the screens stack, and these ones get a short row of work under them.
+// Each row starts further along the list, so the same cards don't repeat screen after screen.
+const STILL_ROWS = [0, 1, 4, 5, 6];
+const rotate = <T,>(a: T[], by: number) => (a.length ? [...a.slice(by % a.length), ...a.slice(0, by % a.length)] : a);
+
 export function Scene({ cards, screens, anchors = [] }: { cards: CardData[]; screens: Screen[]; anchors?: { id: string; step: number }[] }) {
   const wrap = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
@@ -65,7 +70,7 @@ export function Scene({ cards, screens, anchors = [] }: { cards: CardData[]; scr
   const [still, setStill] = useState(false);
 
   useEffect(() => {
-    const mq = window.matchMedia("(max-width: 767px), (prefers-reduced-motion: reduce)");
+    const mq = window.matchMedia("(max-width: 767px), (max-height: 520px), (max-width: 1023px) and (orientation: portrait), (prefers-reduced-motion: reduce)");
     const set = () => setStill(mq.matches);
     set();
     mq.addEventListener("change", set);
@@ -153,16 +158,16 @@ export function Scene({ cards, screens, anchors = [] }: { cards: CardData[]; scr
   }, [still, cards.length]);
 
   if (still) {
-    // Phones and reduced motion: the same screens one after another, with a small row of cards.
+    // Phones (upright or on their side), upright tablets and reduced motion: the same screens one after another, with a small row of cards.
     return (
       <div className="scene-still">
         {screens.map((s, i) => (
           <div key={s.key} id={anchors.find((a) => a.step === i)?.id} className="scene-still-screen on relative">
             {s.node}
-            {[0, 1, 4, 5, 6].includes(i) && (
-              <div className="no-scrollbar mt-6 flex gap-3 overflow-x-auto px-5 pb-2">
-                {cards.slice(0, i === 6 ? 6 : 4).map((c) => (
-                  <Link key={c.key} href={c.href ?? "#work"} className="h-44 w-36 shrink-0 overflow-hidden rounded-2xl">
+            {STILL_ROWS.includes(i) && (
+              <div className="no-scrollbar still-row mt-6 flex snap-x gap-3 overflow-x-auto px-[clamp(16px,4vw,48px)] pb-2">
+                {rotate(cards, STILL_ROWS.indexOf(i) * 3).slice(0, i === 6 ? 6 : 4).map((c) => (
+                  <Link key={c.key} href={c.href ?? "#work"} aria-label={c.name} className="h-44 w-36 shrink-0 snap-start overflow-hidden rounded-2xl">
                     <Media src={c.src} alt={c.name} seed={`still-${i}-${c.seed}`} name={c.name} tint={c.tint} kind={c.kind} ratio={4 / 5} />
                   </Link>
                 ))}

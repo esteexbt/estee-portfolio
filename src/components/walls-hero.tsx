@@ -81,7 +81,7 @@ export function WallsHero({ side }: { side: Side }) {
             Start a project <ArrowRight className="size-4" />
           </Link>
         </div>
-        <div className="mt-4 font-mono text-[10.5px] text-muted-foreground">{side.since}</div>
+        <div className="mt-4 text-[13px] text-muted-foreground">{side.since}</div>
       </div>
 
       <div className="flex flex-col gap-2.5 pb-10 md:hidden" aria-hidden>

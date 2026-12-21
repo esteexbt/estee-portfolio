@@ -48,7 +48,7 @@ export default async function ProjectPage(props: PageProps<"/[side]/work/[slug]"
       <Nav side={s} other={other} base={`/${s.key}`} />
       <PageProgress />
       <main className="mx-auto max-w-[1200px] px-[clamp(16px,4vw,56px)] pt-32">
-        <Link href={`/${s.key}#work`} className="inline-flex items-center gap-2 text-sm font-medium text-accent">
+        <Link href={`/${s.key}#work`} className="tap inline-flex items-center gap-2 text-sm font-medium text-accent">
           <ArrowLeft className="size-4" /> All work
         </Link>
         {process.env.NODE_ENV === "development" && p.demo && (
@@ -134,11 +134,11 @@ export default async function ProjectPage(props: PageProps<"/[side]/work/[slug]"
         )}
 
         <Link href={`/${s.key}/work/${next.slug}`} className="group mb-24 flex items-end justify-between gap-6 border-t pt-10">
-          <div>
+          <div className="min-w-0">
             <div className="text-sm text-muted-foreground">Next project</div>
-            <div className={`mt-2 text-[clamp(40px,6vw,84px)] leading-none ${pixel ? "font-pixel-square" : "font-semibold tracking-[-0.05em]"}`}>{next.name}</div>
+            <div className={`mt-2 text-[clamp(34px,6vw,84px)] leading-[0.95] break-words ${pixel ? "font-pixel-square" : "font-semibold tracking-[-0.05em]"}`}>{next.name}</div>
           </div>
-          <span className="grid size-14 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground transition-transform group-hover:-rotate-45">
+          <span className="grid size-12 shrink-0 place-items-center rounded-full sm:size-14 bg-primary text-primary-foreground transition-transform group-hover:-rotate-45">
             <ArrowRight className="size-5" />
           </span>
         </Link>

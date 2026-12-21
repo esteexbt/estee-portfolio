@@ -165,7 +165,7 @@ export function ServiceTabs({
             className={`group flex items-start gap-4 rounded-[22px] border p-5 text-left transition-colors duration-200 ${at === i ? "border-[var(--glass-border)] bg-[var(--card)] shadow-[var(--shadow)]" : "border-transparent hover:bg-[var(--ghost)]"}`}
           >
             <span
-              className={`mt-0.5 font-mono text-[12px] ${at === i ? "text-accent" : "text-muted-foreground"}`}
+              className={`mt-0.5 text-[13px] tabular-nums ${at === i ? "text-accent" : "text-muted-foreground"}`}
             >
               0{i + 1}
             </span>
@@ -334,10 +334,10 @@ export function ReelCard({
 /** Email with a copy button, for the dark contact card. */
 export function CopyLine({ email }: { email: string }) {
   return (
-    <div className="flex items-center gap-3">
+    <div className="flex min-w-0 items-center gap-3">
       <a
         href={`mailto:${email}`}
-        className="text-[17px] font-medium text-[var(--hot)] underline-offset-4 hover:underline"
+        className="tap min-w-0 break-all text-[clamp(15px,4.4vw,17px)] font-medium text-[var(--hot)] underline-offset-4 hover:underline sm:break-normal"
       >
         {email}
       </a>

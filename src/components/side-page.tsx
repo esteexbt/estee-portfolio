@@ -38,8 +38,8 @@ export function Footer({ sideKey }: { sideKey: SideKey }) {
   return (
     <footer className="site-foot mt-4 rounded-t-[32px] px-[clamp(16px,4vw,48px)] pt-14 pb-10">
       <div className="mx-auto max-w-[1240px]">
-        <div className="grid gap-10 md:grid-cols-[1.3fr_repeat(3,1fr)]">
-          <div>
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-[1.3fr_repeat(3,1fr)]">
+          <div className="col-span-2 md:col-span-1">
             <div className="flex items-center gap-2 text-[19px] font-semibold tracking-[-0.03em]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={side.photo} alt={side.photoAlt} width={28} height={28} loading="lazy" decoding="async" className="size-7 rounded-full object-cover object-center" />
@@ -52,11 +52,11 @@ export function Footer({ sideKey }: { sideKey: SideKey }) {
           </div>
           {cols.map(([title, links]) => (
             <div key={title}>
-              <div className="mb-4 font-mono text-[11px] uppercase tracking-[0.12em] text-muted-foreground">{title}</div>
-              <ul className="space-y-2.5 text-[14.5px]">
+              <div className="mb-4 text-[13px] font-medium text-muted-foreground">{title}</div>
+              <ul className="space-y-3.5 text-[15px] md:space-y-2.5 md:text-[14.5px]">
                 {links.map(([label, href]) => (
                   <li key={label}>
-                    <Link href={href} target={href.startsWith("http") ? "_blank" : undefined} rel="noreferrer" className="text-foreground/80 transition-colors hover:text-accent">
+                    <Link href={href} target={href.startsWith("http") ? "_blank" : undefined} rel="noreferrer" className="tap text-foreground/80 transition-colors hover:text-accent">
                       {label}
                     </Link>
                   </li>
@@ -86,7 +86,7 @@ function H2({ a, b, className = "" }: { a: string; b: string; className?: string
 
 function Label({ children, className = "" }: { children: string; className?: string }) {
   return (
-    <div className={`mb-4 flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.12em] text-muted-foreground ${className}`}>
+    <div className={`mb-4 flex items-center gap-2 text-[13.5px] font-medium tracking-[-0.01em] text-muted-foreground ${className}`}>
       <span className="size-1.5 rounded-full bg-[var(--hot)]" />
       {children}
     </div>
@@ -268,7 +268,7 @@ export function SidePage({ sideKey }: { sideKey: SideKey }) {
                     ) : (
                       <span className="logo-name px-3 leading-tight font-semibold tracking-[-0.03em] text-[#141414]">{n}</span>
                     );
-                    const cls = "logo-card grid place-items-center overflow-hidden rounded-[18px]";
+                    const cls = "logo-card grid place-items-center overflow-hidden rounded-[16px] sm:rounded-[18px]";
                     const style = l.bg ? { background: l.bg } : undefined;
                     const proj = l.slug && side.projects.find((p) => p.slug === l.slug);
                     return proj ? (
@@ -527,7 +527,7 @@ export function SidePage({ sideKey }: { sideKey: SideKey }) {
               />
               <div className="absolute bottom-[9%] left-[7%] text-black" style={{ opacity: "var(--o, 1)" }}>
                 <div className="text-[clamp(12px,1.4vw,19px)] font-semibold leading-tight tracking-[-0.03em]">{side.fullName}</div>
-                <div className="text-[clamp(9px,0.85vw,12px)] opacity-70">{side.available[0]}</div>
+                <div className="text-[clamp(11px,0.85vw,12px)] opacity-70">{side.available[0]}</div>
               </div>
             </div>
           }
@@ -542,14 +542,14 @@ export function SidePage({ sideKey }: { sideKey: SideKey }) {
           <div className="ways mx-auto mt-14 grid max-w-[1000px] gap-4 sm:grid-cols-3 sm:gap-0">
             {side.ways.map((w, i) => (
               <BlurFade key={w.title} inView delay={0.08 * i}>
-                <div className={`way-card way-${i} flex h-full min-h-[320px] flex-col rounded-[26px] border p-6 ${w.popular ? "way-pop" : ""}`}>
+                <div className={`way-card way-${i} flex h-full min-h-[230px] flex-col sm:min-h-[320px] rounded-[26px] border p-6 ${w.popular ? "way-pop" : ""}`}>
                   <div className="flex items-center justify-between">
-                    <span className="font-mono text-[11px] uppercase tracking-[0.12em] opacity-70">0{i + 1}</span>
+                    <span className="text-[13px] font-medium tabular-nums opacity-70">0{i + 1}</span>
                     {w.popular && <span className="inline-flex h-6 items-center rounded-full bg-black px-2.5 text-[11px] font-medium text-white">Popular</span>}
                   </div>
                   <div className="mt-auto text-[30px] font-semibold leading-none tracking-[-0.04em]">{w.title}</div>
                   <p className="mt-3 text-[14.5px] leading-relaxed opacity-75">{w.line}</p>
-                  <Link href="#contact" className={`mt-5 inline-flex items-center gap-1 text-[14.5px] font-medium underline-offset-4 hover:underline ${w.popular ? "text-black" : "text-accent"}`}>
+                  <Link href="#contact" className={`tap mt-5 inline-flex items-center gap-1 self-start text-[14.5px] font-medium underline-offset-4 hover:underline ${w.popular ? "text-black" : "text-accent"}`}>
                     Ask about it <ArrowUpRight className="size-4" />
                   </Link>
                 </div>
@@ -597,7 +597,7 @@ export function SidePage({ sideKey }: { sideKey: SideKey }) {
           </BlurFade>
           <div className="grid gap-4 md:grid-cols-2">
             <BlurFade inView>
-              <div className="relative flex min-h-[480px] flex-col justify-end overflow-hidden rounded-[32px] p-7 sm:min-h-[540px] sm:p-9">
+              <div className="relative flex min-h-[420px] min-w-0 flex-col justify-end overflow-hidden rounded-[28px] p-6 sm:min-h-[540px] sm:rounded-[32px] sm:p-9">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={side.photo} alt={side.photoAlt} loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover" style={{ objectPosition: `${(side.photoFocus?.x ?? 0.5) * 100}% ${(side.photoFocus?.y ?? 0.3) * 100}%` }} />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
@@ -617,7 +617,7 @@ export function SidePage({ sideKey }: { sideKey: SideKey }) {
               </div>
             </BlurFade>
             <BlurFade inView delay={0.08}>
-              <div className="relative flex min-h-[480px] flex-col justify-end overflow-hidden rounded-[32px] p-7 sm:min-h-[540px] sm:p-9">
+              <div className="relative flex min-h-[420px] min-w-0 flex-col justify-end overflow-hidden rounded-[28px] p-6 sm:min-h-[540px] sm:rounded-[32px] sm:p-9">
                 <div className="absolute inset-0">
                   <Tile c={stack[1] ?? stack[0]} ratio={1} />
                 </div>
@@ -629,9 +629,9 @@ export function SidePage({ sideKey }: { sideKey: SideKey }) {
                   <div className="mt-5">
                     <CopyLine email={side.email} />
                   </div>
-                  <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-[15px]">
+                  <div className="mt-5 flex flex-wrap gap-x-6 gap-y-3 text-[15px]">
                     {side.socials.map((s) => (
-                      <a key={s.label} href={s.href} target="_blank" rel="noreferrer" className="font-medium text-[var(--hot)] underline-offset-4 hover:underline">
+                      <a key={s.label} href={s.href} target="_blank" rel="noreferrer" className="tap font-medium text-[var(--hot)] underline-offset-4 hover:underline">
                         {s.label}
                       </a>
                     ))}
