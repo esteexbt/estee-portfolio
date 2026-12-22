@@ -299,7 +299,7 @@ body {
   --folder: #1b1b1b;
 }
 /* The menu bar is liquid glass: clear, with edges that bend the page behind it and split its colours a
-   little, and light running along the rim. The bending comes from glass-edge.tsx, which adds
+   little. The bending comes from glass-edge.tsx, which adds
    data-liquid. Browsers that can't bend (Safari, Firefox) keep the frosted look below instead,
    because clear glass without the bend is only a see-through box.
    Keep the -webkit- line first: the other way round, the build drops the standard one and only
@@ -315,36 +315,11 @@ body {
 .site-nav[data-liquid] {
   background: color-mix(in srgb, var(--background) 10%, transparent);
   backdrop-filter: blur(0.6px) var(--lens) saturate(1.35);
-  box-shadow:
-    inset 0 0 12px -2px rgba(255, 255, 255, 0.45),
-    inset 0 -8px 12px -8px rgba(255, 255, 255, 0.55),
-    inset 0 0 2px rgba(0, 0, 0, 0.18),
-    0 1px 3px rgba(0, 0, 0, 0.1),
-    0 10px 28px -10px rgba(0, 0, 0, 0.28);
+  /* No border and no inner shine: just the bend, and a soft shadow underneath to lift it off the page. */
+  box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.22);
 }
 [data-side="estee"] .site-nav[data-liquid] {
-  box-shadow:
-    inset 0 0 12px -2px rgba(255, 255, 255, 0.2),
-    inset 0 -8px 12px -8px rgba(255, 255, 255, 0.28),
-    0 1px 3px rgba(0, 0, 0, 0.3),
-    0 10px 28px -10px rgba(0, 0, 0, 0.6);
-}
-/* The light on the rim: brightest at the top left and bottom right */
-.site-nav::before {
-  content: "";
-  position: absolute;
-  inset: -1px;
-  border-radius: inherit;
-  padding: 1.4px;
-  background: linear-gradient(115deg, #fff 0%, rgba(255, 255, 255, 0.35) 22%, rgba(140, 140, 140, 0.35) 50%, rgba(255, 255, 255, 0.35) 78%, #fff 100%);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  pointer-events: none;
-}
-[data-side="estee"] .site-nav::before {
-  opacity: 0.6;
+  background: rgba(255, 255, 255, 0.07); /* a touch lighter than the black page, so its shape still shows */
 }
 /* Each label turns light or dark to suit what's passing behind it */
 .site-nav [data-tone] {
@@ -352,11 +327,9 @@ body {
 }
 .site-nav [data-tone="on-dark"] {
   color: #fff;
-  text-shadow: 0 0 6px rgba(0, 0, 0, 0.45);
 }
 .site-nav [data-tone="on-light"] {
   color: #111;
-  text-shadow: 0 0 6px rgba(255, 255, 255, 0.7);
 }
 /* Only for the instant the bar checks what colour is behind it (glass-edge.tsx) */
 .scene-stage.glass-probe * {
