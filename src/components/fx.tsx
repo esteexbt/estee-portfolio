@@ -237,15 +237,6 @@ export function ReelCard({
   focus: { x: number; y: number };
 }) {
   const [open, setOpen] = useState(false);
-  const [mounted, setMounted] = useState(false);
-  // eslint-disable-next-line react-hooks/set-state-in-effect
-  useEffect(() => setMounted(true), []);
-  useEffect(() => {
-    if (!open) return;
-    const k = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
-    window.addEventListener("keydown", k);
-    return () => window.removeEventListener("keydown", k);
-  }, [open]);
   return (
     <>
       <button
@@ -275,9 +266,25 @@ export function ReelCard({
           <span className="size-3 rounded-full bg-white/60" />
         </span>
       </button>
-      {/* Rendered on the page body, so a moving or clipped parent can't trap or cut the pop-up */}
-      {mounted &&
-        createPortal(
+      <VideoPopup open={open} close={() => setOpen(false)} title={title} note={note} embed={embed} />
+    </>
+  );
+}
+
+/** The video player that opens over the page. Rendered on the page body, so a moving or clipped
+ *  parent can't trap or cut it. */
+function VideoPopup({ open, close, title, note, embed }: { open: boolean; close: () => void; title: string; note?: string; embed?: string }) {
+  const [mounted, setMounted] = useState(false);
+  // eslint-disable-next-line react-hooks/set-state-in-effect
+  useEffect(() => setMounted(true), []);
+  useEffect(() => {
+    if (!open) return;
+    const k = (e: KeyboardEvent) => e.key === "Escape" && close();
+    window.addEventListener("keydown", k);
+    return () => window.removeEventListener("keydown", k);
+  }, [open, close]);
+  if (!mounted) return null;
+  return createPortal(
           <AnimatePresence>
             {open && (
               <motion.div
@@ -288,7 +295,7 @@ export function ReelCard({
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                onClick={() => setOpen(false)}
+                onClick={() => close()}
               >
                 <motion.div
                   className="relative w-full max-w-[min(64rem,calc((100svh-8rem)*16/9))]"
@@ -300,7 +307,7 @@ export function ReelCard({
                 >
                   <button
                     type="button"
-                    onClick={() => setOpen(false)}
+                    onClick={() => close()}
                     className="absolute -top-14 right-0 grid size-11 place-items-center rounded-full bg-white text-black shadow-[0_6px_20px_rgba(0,0,0,0.45)] ring-1 ring-black/10 transition-transform hover:scale-105"
                     aria-label="Close the video"
                   >
@@ -326,7 +333,27 @@ export function ReelCard({
             )}
           </AnimatePresence>,
           document.body,
+        );
+}
+
+/** A video thumbnail (or a silent clip) with a play button. Opens the full video in the same pop-up. */
+export function VideoCard({ title, embed, poster, loop, className = "" }: { title: string; embed: string; poster?: string; loop?: string; className?: string }) {
+  const [open, setOpen] = useState(false);
+  const media = "size-full object-cover transition-transform duration-500 group-hover:scale-[1.03]";
+  return (
+    <>
+      <button type="button" onClick={() => setOpen(true)} aria-label={`Play ${title}`} className={`group relative block aspect-video w-full overflow-hidden border bg-black text-left ${className}`}>
+        {loop ? (
+          <video src={loop} poster={poster} autoPlay muted loop playsInline className={media} />
+        ) : (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={poster} alt="" loading="lazy" decoding="async" className={`${media} object-left-top`} />
         )}
+        <span className="absolute bottom-4 left-4 inline-flex h-11 items-center gap-2 rounded-full bg-black px-5 text-[15px] font-medium text-white ring-1 ring-white/15 transition-transform duration-300 group-hover:scale-[1.03] sm:bottom-5 sm:left-5">
+          <Play className="size-4 fill-current" /> Play video
+        </span>
+      </button>
+      <VideoPopup open={open} close={() => setOpen(false)} title={title} embed={embed} />
     </>
   );
 }

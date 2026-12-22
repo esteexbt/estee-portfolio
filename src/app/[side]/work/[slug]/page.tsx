@@ -3,17 +3,16 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { Nav } from "@/components/nav";
-import { PageProgress } from "@/components/fx";
+import { PageProgress, VideoCard } from "@/components/fx";
 import { iconsFor } from "@/lib/icons";
-import { Footer, ReelFallback } from "@/components/side-page";
+import { Footer } from "@/components/side-page";
 import { Btn } from "@/components/btn";
 import { StatusBadge } from "@/components/bits";
 import { BlurFade } from "@/components/ui/blur-fade";
 import { BrowserWindow } from "@/components/ui/browser-window";
-import { HeroVideoDialog } from "@/components/ui/hero-video-dialog";
 import { ProgressiveBlur } from "@/components/ui/progressive-blur";
 import { TextAnimate } from "@/components/ui/text-animate";
-import { getMedia, photoRatio, youtubeId } from "@/lib/media";
+import { getMedia, photoRatio, youtubeEmbed } from "@/lib/media";
 import { shown } from "@/lib/pool";
 import { Art, kindFor } from "@/components/art";
 import { getSide, sideKeys, sides } from "@/content/site";
@@ -42,10 +41,12 @@ export default async function ProjectPage(props: PageProps<"/[side]/work/[slug]"
   const { s, p, next } = d;
   const other = sides[s.key === "estee" ? "chimbuzor" : "estee"];
   const m = getMedia(p.slug);
-  const wide = m.screens.filter((src) => photoRatio(src) >= 1.25);
-  const tall = m.screens.filter((src) => photoRatio(src) < 1.25);
+  // When a clip takes the top spot, the cover joins the images below it.
+  const gallery = m.loop && m.cover ? [m.cover, ...m.screens] : m.screens;
+  const wide = gallery.filter((src) => photoRatio(src) >= 1.25);
+  const tall = gallery.filter((src) => photoRatio(src) < 1.25);
   const pixel = false; // both sides use the same clean type
-  const yt = youtubeId(p.video);
+  const embed = youtubeEmbed(p.video);
   const host = p.links?.[0]?.href.replace(/^https?:\/\//, "").replace(/\/$/, "") ?? `${p.slug}`;
 
   return (
@@ -72,8 +73,8 @@ export default async function ProjectPage(props: PageProps<"/[side]/work/[slug]"
         </TextAnimate>
 
         <BlurFade delay={0.2} className="mt-14">
-          {yt ? (
-            <HeroVideoDialog videoSrc={`https://www.youtube-nocookie.com/embed/${yt}?autoplay=1&rel=0`} thumbnailSrc={m.cover} fallback={<ReelFallback title={`${p.name} video`} />} />
+          {embed ? (
+            <VideoCard title={`${p.name} video`} embed={embed} poster={m.cover} loop={m.loop} className="rounded-3xl" />
           ) : (
             <BrowserWindow variant="safari" size="xl" url={host} className="w-full !max-w-none">
               <div

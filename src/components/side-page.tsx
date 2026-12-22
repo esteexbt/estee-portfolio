@@ -7,24 +7,13 @@ import { Nav } from "@/components/nav";
 import { WallsHero } from "@/components/walls-hero";
 import { Btn, TextLink } from "@/components/btn";
 import { Media, kindFor } from "@/components/art";
-import { CopyLine, InViewClass, PageProgress, Rail, ReelCard, Shrink, type CardData } from "@/components/fx";
+import { CopyLine, InViewClass, PageProgress, Rail, ReelCard, Shrink, VideoCard, type CardData } from "@/components/fx";
 import { Scene, Words, type Screen } from "@/components/scene";
 import { BlurFade } from "@/components/ui/blur-fade";
-import { getMedia, thumb, youtubeId } from "@/lib/media";
+import { getMedia, thumb, youtubeEmbed } from "@/lib/media";
 import { dealer, shape, shown, type Pick } from "@/lib/pool";
 import { sides, type Project, type SideKey } from "@/content/site";
 import { logos } from "@/content/logos";
-
-export function ReelFallback({ title }: { title: string }) {
-  return (
-    <div
-      className="grid aspect-video w-full place-items-end rounded-3xl border p-6 text-left text-sm text-muted-foreground"
-      style={{ background: "radial-gradient(120% 90% at 50% 110%, var(--glow), transparent), var(--glass)" }}
-    >
-      {title}
-    </div>
-  );
-}
 
 /** Grey footer with link columns, like the end of the reference. */
 export function Footer({ sideKey }: { sideKey: SideKey }) {
@@ -173,7 +162,6 @@ export function SidePage({ sideKey }: { sideKey: SideKey }) {
   const allFeatured = ps.filter((p) => p.featured);
   const featured = allFeatured.slice(0, allFeatured.length - (allFeatured.length % 2));
   const more = [...allFeatured.slice(featured.length), ...ps.filter((p) => !p.featured)];
-  const yt = youtubeId(side.reel.video);
   const behance = side.socials.find((s) => s.label === "Behance")?.href ?? "https://www.behance.net/esteexbt";
 
   // Every group of pictures below is dealt from one pool, so nothing repeats until it has all been
@@ -254,7 +242,7 @@ export function SidePage({ sideKey }: { sideKey: SideKey }) {
             <ReelCard
               title={side.reel.title}
               note={side.reel.note}
-              embed={yt ? `https://www.youtube-nocookie.com/embed/${yt}?autoplay=1&rel=0` : undefined}
+              embed={youtubeEmbed(side.reel.video)}
               photo={side.cutout ?? side.photo}
               photoAlt={side.photoAlt}
               focus={side.photoFocus ?? { x: 0.5, y: 0.35 }}
@@ -500,6 +488,25 @@ export function SidePage({ sideKey }: { sideKey: SideKey }) {
                 );
               })}
             </Rail>
+          </section>
+        )}
+
+        {/* Video edits, from side.videos in site.ts. They play in the pop-up, never leaving the site. */}
+        {side.videos && side.videos.length > 0 && (
+          <section id="videos" className={`${wrap} scroll-mt-24 pt-28 sm:pt-36`}>
+            <BlurFade inView className="mb-10">
+              <Label>Video edits</Label>
+              <H2 a="My own videos," b="edited by me." />
+            </BlurFade>
+            <div className="grid gap-x-5 gap-y-9 md:grid-cols-2">
+              {side.videos.map((v, i) => (
+                <BlurFade key={v.video} inView delay={0.05 * (i % 2)}>
+                  <VideoCard title={v.title} embed={youtubeEmbed(v.video)!} poster={v.poster} className="rounded-[22px]" />
+                  <div className="mt-3 text-[16px] font-medium">{v.title}</div>
+                  <div className="text-[14px] text-muted-foreground">{v.line}</div>
+                </BlurFade>
+              ))}
+            </div>
           </section>
         )}
 

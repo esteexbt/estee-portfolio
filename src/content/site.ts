@@ -55,6 +55,7 @@ export type Side = {
   badge: string;
   available: [string, string];
   reel: { title: string; note: string; video?: string; demo?: boolean };
+  videos?: { title: string; line: string; video: string; poster: string }[]; // the Video edits section
   about: string; // one short paragraph, revealed word by word on scroll
   contact: { label: string; href: string; primary?: boolean }[];
   socials: { label: string; href: string }[];
@@ -105,7 +106,7 @@ export const sides: Record<SideKey, Side> = {
     email: "esteexbt@gmail.com",
     since: "Designing since 2021",
     audience: "Crypto teams, founders and my own builds.",
-    workedOn: ["Gooplabb", "Grevit", "Kopium", "Veillint", "Aumo", "WAGMI Basement", "Houdini Swap"],
+    workedOn: ["Gooplabb", "Grevit", "Kopium", "Veillint", "Aumo", "WAGMI Basement", "Houdini Swap", "Rebirth Odyssey"],
     services: [
       { kind: "Brand", title: "Brand", line: "Logos, guidelines and the look a token launch needs." },
       { kind: "Product", title: "Product", line: "Apps and sites designed and built end to end." },
@@ -120,6 +121,7 @@ export const sides: Record<SideKey, Side> = {
     projects: [
       {
         slug: "gooplabb",
+        video: "https://youtu.be/_j8pH9f525Y",
         name: "Gooplabb",
         kind: ["Product", "Brand"],
         line: "How a Solana token died",
@@ -135,6 +137,7 @@ export const sides: Record<SideKey, Side> = {
       },
       {
         slug: "grevit",
+        video: "https://youtu.be/wInYoMPtfG8",
         name: "Grevit",
         kind: ["Product", "Brand"],
         line: "Get paid as your views grow",
@@ -198,6 +201,17 @@ export const sides: Record<SideKey, Side> = {
         featured: true,
         orbit: true,
         tint: "#c6f1e4",
+      },
+      {
+        slug: "rebirth-odyssey",
+        name: "Rebirth Odyssey",
+        kind: ["Graphics"],
+        line: "Magazine and impact report",
+        summary: "The magazine and impact report I designed as Head of Design at Rebirth Odyssey.",
+        role: "Editorial and layout design.",
+        links: [{ label: "Behance", href: "https://www.behance.net/gallery/251181547" }],
+        featured: true,
+        tint: "#d9d2ff",
       },
       {
         slug: "provyn",
@@ -325,6 +339,12 @@ export const sides: Record<SideKey, Side> = {
       note: "Add your reel's YouTube link in site.ts to play it here.",
       demo: true,
     },
+    videos: [
+      { title: "Life lately in less than 60 seconds", line: "One-minute recap", video: "https://youtu.be/CRiqIXBN1is", poster: "/assets/videos/life-lately.webp" },
+      { title: "Day in the life of a Nigerian student who is a creative", line: "Mini vlog", video: "https://youtu.be/3mw-6SWMb6s", poster: "/assets/videos/day-in-a-life.webp" },
+      { title: "Been a while", line: "Comeback teaser", video: "https://youtu.be/jGe8Axzpn7M", poster: "/assets/videos/been-a-while.webp" },
+      { title: "I am now officially a video creator", line: "Channel intro", video: "https://youtu.be/CoarctcGgMA", poster: "/assets/videos/video-creator.webp" },
+    ],
     about:
       "I've been designing since 2021. I led design at Rebirth Odyssey for a year, and I work with startups and businesses on brand identity, product design and motion graphics.",
     contact: [
@@ -354,6 +374,7 @@ export const sides: Record<SideKey, Side> = {
     projects: [
       {
         slug: "sealed",
+        video: "https://youtu.be/mc9wJs3TSCE",
         name: "Sealed",
         kind: ["Product", "Brand"],
         line: "Paid before the files unlock",
@@ -382,6 +403,7 @@ export const sides: Record<SideKey, Side> = {
       },
       {
         slug: "handoff",
+        video: "https://youtu.be/_quUkyEsaW0",
         name: "Handoff",
         kind: ["Product"],
         line: "Checks what your coding agent built",
@@ -446,10 +468,10 @@ export const sides: Record<SideKey, Side> = {
         slug: "jobkard",
         name: "JobKard",
         kind: ["Graphics"],
-        line: "Ads for a job management app",
+        line: "Social media ads for a job management app",
         year: "2026",
-        summary: "Ad designs for JobKard, an app that helps service businesses keep track of customers, jobs and payments.",
-        role: "Ad design.",
+        summary: "Social media ads for JobKard, an app that helps service businesses keep track of customers, jobs and payments.",
+        role: "Social media design. JobKard's logo and brand identity were already in place.",
         featured: true,
         tint: "#d9ccff",
       },

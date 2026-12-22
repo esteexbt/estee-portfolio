@@ -38,6 +38,12 @@ export function youtubeId(link?: string) {
   return m ? m[1] : null;
 }
 
+/** The address that plays a YouTube link inside the site. */
+export function youtubeEmbed(link?: string) {
+  const id = youtubeId(link);
+  return id ? `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0` : undefined;
+}
+
 // Width / height of an image in /public, read at build time, so layouts can keep the photo's true shape.
 export function photoRatio(src: string) {
   try {

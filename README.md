@@ -18,6 +18,7 @@ Everything you'll change lives in one file: `src/content/site.ts`.
   A project with no cover stays hidden until you add one.
   Optional: small copies (about 600px wide, .webp, same file name) in `public/assets/thumbs/<project-slug>/` make the walls and card rows load faster. Without them the full image is used.
 - **Showreels and project videos:** paste a YouTube link into `reel.video` (each side) or a project's `video`.
+- **Video edits:** add to the `videos` list on a side, with a thumbnail in `public/assets/videos/`.
 - **New project:** copy an existing project block in `site.ts`, give it a new `slug`, and create a folder with the same name under `public/assets/projects/`.
 - **Your photos:** `public/assets/people/estee.webp` and `chimbuzor.webp`. Use a cutout with a transparent background, cropped at the chest. If you swap one, update `photoFocus` for that side in `site.ts`: `x` is where the middle of the head sits across the photo (0 is the left edge, 1 the right), `y` is the eye line (0 is the top, 1 the bottom), `crop` is where the hero cuts the photo at the chest, and `ring` is how wide the band of work around the head is. The hero centres the head on `x` and runs the band around `y`, with a gap in front so the face stays clear.
 - **Colours:** the two palettes are at the top of `src/app/globals.css`.
@@ -26,7 +27,7 @@ Everything you'll change lives in one file: `src/content/site.ts`.
 
 Next.js, Tailwind CSS and Motion, with real components from the UI libraries Estee picked:
 
-- **Magic UI:** Text Animate (headlines), Blur Fade (sections), Hero Video Dialog (reel), Progressive Blur (top edge), Pixel Image (the duck on the home page)
+- **Magic UI:** Text Animate (headlines), Blur Fade (sections), Progressive Blur (top edge), Pixel Image (the duck on the home page)
 - **Aceternity UI:** Focus Cards (selected work)
 - **Cult UI:** Pixel Heading (Estee's headings), Browser Window (project pages)
 - **Smooth UI:** Smooth Button (every button), Button Copy (copy email), Scroll Reveal Paragraph (about)
