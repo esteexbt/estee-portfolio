@@ -6,8 +6,7 @@ export type Logo = { src?: string; bg?: string; slug?: string; w?: number };
 export const logos: Record<string, Logo> = {
   Gooplabb: { src: "/logos/gooplabb.png", slug: "gooplabb", w: 0.32 },
   Grevit: { src: "/logos/grevit.png", slug: "grevit", w: 0.62 },
-  Kopium: { slug: "kopium" },
-  Veillint: { slug: "veillint" },
+  Kopium: { src: "/logos/kopium.png", bg: "#2f2bff", w: 0.68, slug: "kopium" },
   Aumo: { src: "/logos/aumo.png", bg: "#0a0a0a", slug: "aumo", w: 0.6 },
   "WAGMI Basement": { src: "/logos/wagmi.png", bg: "#0a0a0a", slug: "wagmi-basement", w: 0.34 },
   "Houdini Swap": { src: "/logos/houdini.png", slug: "houdini-swap-merch", w: 0.66 },
@@ -19,6 +18,5 @@ export const logos: Record<string, Logo> = {
   "Real Range Autos": { src: "/logos/real-range.png", w: 0.72, slug: "real-range-autos" },
   Mulex: { src: "/logos/mulex.png", w: 0.6, slug: "mulex" },
   JobKard: { src: "/logos/jobkard.png", w: 0.62, slug: "jobkard" },
-  "The Finance Cycle Network": { src: "/logos/tfcn.png", bg: "#ffffff", slug: "finance-cycle-network", w: 0.36 },
   "FUTO Tech Community": { src: "/logos/futo-tech.png", slug: "futo-tech-community", w: 0.64 },
 };
