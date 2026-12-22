@@ -90,8 +90,8 @@ body {
 .glass {
   background: var(--glass);
   border: 1px solid var(--glass-border);
-  backdrop-filter: blur(16px) saturate(1.3);
   -webkit-backdrop-filter: blur(16px) saturate(1.3);
+  backdrop-filter: blur(16px) saturate(1.3);
   box-shadow: var(--shadow);
 }
 /* The serif is kept only for the big hero headline (.display). Words that used the italic serif
@@ -298,10 +298,72 @@ body {
   --foot: #131313;
   --folder: #1b1b1b;
 }
+/* The menu bar is liquid glass: clear, with edges that bend the page behind it and split its colours a
+   little, and light running along the rim. The bending comes from glass-edge.tsx, which adds
+   data-liquid. Browsers that can't bend (Safari, Firefox) keep the frosted look below instead,
+   because clear glass without the bend is only a see-through box.
+   Keep the -webkit- line first: the other way round, the build drops the standard one and only
+   Safari gets the blur. */
 .site-nav {
-  background: color-mix(in srgb, var(--background) 72%, transparent);
-  backdrop-filter: blur(14px) saturate(1.4);
-  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  position: relative;
+  border-color: transparent;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--background) 76%, transparent), color-mix(in srgb, var(--background) 62%, transparent));
+  -webkit-backdrop-filter: blur(12px) saturate(1.8);
+  backdrop-filter: blur(12px) saturate(1.8);
+  box-shadow: var(--shadow);
+}
+.site-nav[data-liquid] {
+  background: color-mix(in srgb, var(--background) 10%, transparent);
+  backdrop-filter: blur(0.6px) var(--lens) saturate(1.35);
+  box-shadow:
+    inset 0 0 12px -2px rgba(255, 255, 255, 0.45),
+    inset 0 -8px 12px -8px rgba(255, 255, 255, 0.55),
+    inset 0 0 2px rgba(0, 0, 0, 0.18),
+    0 1px 3px rgba(0, 0, 0, 0.1),
+    0 10px 28px -10px rgba(0, 0, 0, 0.28);
+}
+[data-side="estee"] .site-nav[data-liquid] {
+  box-shadow:
+    inset 0 0 12px -2px rgba(255, 255, 255, 0.2),
+    inset 0 -8px 12px -8px rgba(255, 255, 255, 0.28),
+    0 1px 3px rgba(0, 0, 0, 0.3),
+    0 10px 28px -10px rgba(0, 0, 0, 0.6);
+}
+/* The light on the rim: brightest at the top left and bottom right */
+.site-nav::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1.4px;
+  background: linear-gradient(115deg, #fff 0%, rgba(255, 255, 255, 0.35) 22%, rgba(140, 140, 140, 0.35) 50%, rgba(255, 255, 255, 0.35) 78%, #fff 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+[data-side="estee"] .site-nav::before {
+  opacity: 0.6;
+}
+/* Each label turns light or dark to suit what's passing behind it */
+.site-nav [data-tone] {
+  transition: color 0.25s ease, background-color 0.2s ease;
+}
+.site-nav [data-tone="on-dark"] {
+  color: #fff;
+  text-shadow: 0 0 6px rgba(0, 0, 0, 0.45);
+}
+.site-nav [data-tone="on-light"] {
+  color: #111;
+  text-shadow: 0 0 6px rgba(255, 255, 255, 0.7);
+}
+/* Only for the instant the bar checks what colour is behind it (glass-edge.tsx) */
+.scene-stage.glass-probe * {
+  pointer-events: auto !important;
+}
+.site-nav[data-liquid] .nav-glass:hover {
+  background: rgba(140, 140, 140, 0.22);
 }
 
 /* Pills: the buttons inside the hero and the story (same 44px height as every button) */
