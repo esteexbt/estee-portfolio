@@ -828,3 +828,31 @@ body::-webkit-scrollbar,
     transform: translate(-50%, -50%);
   }
 }
+
+/* Pictures can't be selected, dragged out or long-pressed to save (see image-guard.tsx) */
+img,
+video,
+canvas {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+}
+a:has(img) {
+  -webkit-touch-callout: none;
+}
+
+/* The main picture on a project page slides up as soon as it's painted */
+.rise {
+  animation: rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes rise {
+  from {
+    transform: translateY(18px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rise {
+    animation: none;
+  }
+}

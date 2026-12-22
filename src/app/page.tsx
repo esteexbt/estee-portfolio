@@ -1,9 +1,20 @@
+import type { Metadata } from "next";
 import type React from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { TextAnimate } from "@/components/ui/text-animate";
 import { sides } from "@/content/site";
 import { photoRatio } from "@/lib/media";
+import { JsonLd } from "@/components/json-ld";
+import { homeData, pageMeta, PERSON } from "@/lib/seo";
+
+export const metadata: Metadata = pageMeta({
+  title: `${PERSON.name} (${PERSON.alias}) | ${PERSON.role}`,
+  description: "Portfolio of Chimbuzor Ogodo, also known as Estee (esteexbt): brand identity, product design and motion graphics for Web3 teams, startups and businesses.",
+  path: "/",
+  image: "/og/home.jpg",
+  alt: "Chimbuzor Ogodo, also known as Estee",
+});
 
 // Both portraits fill most of the door: bottom-anchored, head centred on photoFocus.x.
 function Portrait({ focus, ratio, children }: { focus: { x: number; y: number }; ratio: number; children: React.ReactNode }) {
@@ -35,12 +46,16 @@ export default function Home() {
   ];
   return (
     <main className="flex flex-col md:h-svh md:min-h-[640px] md:flex-row">
+      <JsonLd data={homeData()} />
+      <h1 className="sr-only">
+        {PERSON.name}, also known as {PERSON.alias}: {PERSON.role.toLowerCase()}
+      </h1>
       {doors.map(({ s, href, line }) => (
         <Link key={href} href={href} data-side={s.key} className={door}>
           {glow}
           <Portrait focus={s.photoFocus} ratio={photoRatio(s.cutout ?? s.photo)}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={s.cutout ?? s.photo} alt={s.photoAlt} fetchPriority="high" decoding="async" className="block size-full object-cover" />
+            <img src={s.cutout ?? s.photo} srcSet={`${(s.cutout ?? s.photo).replace(".webp", "-700.webp")} 700w, ${s.cutout ?? s.photo} 1200w`} sizes="(max-width: 767px) 90vw, 70vh" alt={s.photoAlt} fetchPriority="high" decoding="async" className="block size-full object-cover" />
           </Portrait>
           {scrim}
           <div className="relative z-10 flex flex-col">

@@ -42,3 +42,8 @@ next-env.d.ts
 
 # work that is not public yet
 /drafts/
+
+# small image copies made by scripts/images.mjs on every build
+/public/assets/wall/
+/public/assets/mid/
+/public/assets/og/

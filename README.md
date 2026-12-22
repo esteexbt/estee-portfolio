@@ -16,7 +16,7 @@ Everything you'll change lives in one file: `src/content/site.ts`.
   The site finds them by itself.
   Every image goes into one shared pool, so the hero walls and card rows don't repeat a picture until all of them have been shown. The walls stop repeating completely at about 90 images a side.
   A project with no cover stays hidden until you add one.
-  Optional: small copies (about 600px wide, .webp, same file name) in `public/assets/thumbs/<project-slug>/` make the walls and card rows load faster. Without them the full image is used.
+  Small copies of every image are made for you on each build (`scripts/images.mjs`), so you only add the full one.
 - **Showreels and project videos:** paste a YouTube link into `reel.video` (each side) or a project's `video`.
 - **Video edits:** add to the `videos` list on a side, with a thumbnail in `public/assets/videos/`.
 - **New project:** copy an existing project block in `site.ts`, give it a new `slug`, and create a folder with the same name under `public/assets/projects/`.
@@ -41,6 +41,14 @@ They live in `src/components/ui/`. Sources and licences are in `THIRD_PARTY.md`.
 - `/` the split home page
 - `/estee` and `/chimbuzor` the two sides
 - `/estee/work/<slug>` and `/chimbuzor/work/<slug>` one page per project
+
+## Search and sharing
+
+Everything is in `src/lib/seo.ts`: the site's main address (`SITE_URL`), page titles, and the Google and Bing verification codes (`VERIFY`). Change `SITE_URL` when you get your own domain. The sitemap (`/sitemap.xml`) and each project's share picture update themselves. The share pictures for the home page and the two sides are in `public/og/`.
+
+## Security
+
+`next.config.ts` sets what the pages may load. If you add an outside service later, such as analytics or a form, allow it in the `csp` list first or the browser will block it.
 
 ## Running it
 

@@ -1,21 +1,22 @@
 import type { Metadata } from "next";
 import { GeistSans } from "geist/font/sans";
-import { GeistMono } from "geist/font/mono";
-import "@fontsource-variable/newsreader/opsz.css";
-import "@fontsource-variable/newsreader/opsz-italic.css";
 import "./globals.css";
 import { iconsFor } from "@/lib/icons";
+import { PERSON, SITE_URL, VERIFY } from "@/lib/seo";
+import { ImageGuard } from "@/components/image-guard";
 
 export const metadata: Metadata = {
-  title: "Estee / Chimbuzor: brands, products and motion",
-  description: "Portfolio of Estee (Web3) and Chimbuzor Ogodo (Web2): brand identity, products and motion graphics.",
+  metadataBase: new URL(SITE_URL),
+  title: `${PERSON.name} (${PERSON.alias}) | ${PERSON.role}`,
+  authors: [{ name: PERSON.name, url: SITE_URL }],
+  creator: PERSON.name,
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
+  verification: { google: VERIFY.google || undefined, other: VERIFY.bing ? { "msvalidate.01": VERIFY.bing } : undefined },
   icons: iconsFor("estee"),
 };
 
-// Only the fonts the site uses load: Geist for text, Newsreader for the hero headline.
-const fonts = [GeistSans, GeistMono]
-  .map((f) => f.variable)
-  .join(" ");
+// Only the font the site uses loads.
+const fonts = GeistSans.variable;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
@@ -24,6 +25,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {/* Always open at the top on a reload, so the hero and the scroll story start in place. */}
         <script dangerouslySetInnerHTML={{ __html: "try{history.scrollRestoration='manual';if(!location.hash)window.scrollTo(0,0)}catch(e){}" }} />
         {children}
+        <ImageGuard />
       </body>
     </html>
   );

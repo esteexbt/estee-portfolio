@@ -12,8 +12,10 @@ import { BlurFade } from "@/components/ui/blur-fade";
 import { BrowserWindow } from "@/components/ui/browser-window";
 import { ProgressiveBlur } from "@/components/ui/progressive-blur";
 import { TextAnimate } from "@/components/ui/text-animate";
-import { getMedia, photoRatio, youtubeEmbed } from "@/lib/media";
+import { getMedia, photoRatio, sizesFor, youtubeEmbed } from "@/lib/media";
 import { shown } from "@/lib/pool";
+import { JsonLd } from "@/components/json-ld";
+import { pageMeta, projectCard, projectData } from "@/lib/seo";
 import { Art, kindFor } from "@/components/art";
 import { getSide, sideKeys, sides } from "@/content/site";
 
@@ -32,7 +34,10 @@ async function load(props: PageProps<"/[side]/work/[slug]">) {
 
 export async function generateMetadata(props: PageProps<"/[side]/work/[slug]">): Promise<Metadata> {
   const d = await load(props);
-  return d ? { title: `${d.p.name}: ${d.s.fullName}`, description: d.p.summary, icons: iconsFor(d.s.key) } : {};
+  if (!d) return {};
+  const { s, p } = d;
+  const title = `${p.name}: ${p.line} | ${s.key === "estee" ? "Estee (esteexbt)" : s.fullName}`;
+  return { ...pageMeta({ title, description: p.summary, path: `/${s.key}/work/${p.slug}`, image: projectCard(s, p), alt: `${p.name}: ${p.line}` }), icons: iconsFor(s.key) };
 }
 
 export default async function ProjectPage(props: PageProps<"/[side]/work/[slug]">) {
@@ -51,6 +56,7 @@ export default async function ProjectPage(props: PageProps<"/[side]/work/[slug]"
 
   return (
     <div data-side={s.key} className="min-h-screen bg-background text-foreground">
+      <JsonLd data={projectData(s, p)} />
       <Nav side={s} other={other} base={`/${s.key}`} />
       <PageProgress />
       <main className="mx-auto max-w-[1200px] px-[clamp(16px,4vw,56px)] pt-32">
@@ -72,7 +78,8 @@ export default async function ProjectPage(props: PageProps<"/[side]/work/[slug]"
           {p.line}
         </TextAnimate>
 
-        <BlurFade delay={0.2} className="mt-14">
+        {/* Plain CSS, so the main picture shows straight away instead of waiting for scripts. */}
+        <div className="rise mt-14">
           {embed ? (
             <VideoCard title={`${p.name} video`} embed={embed} poster={m.cover} loop={m.loop} className="rounded-3xl" />
           ) : (
@@ -90,14 +97,14 @@ export default async function ProjectPage(props: PageProps<"/[side]/work/[slug]"
                   <video src={m.loop} poster={m.cover} autoPlay muted loop playsInline className="size-full object-cover object-top" />
                 ) : m.cover ? (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={m.cover} alt={`${p.name} cover`} className="size-full object-cover object-top" />
+                  <img src={m.cover} {...sizesFor(m.cover, "(max-width: 1200px) 94vw, 1090px")} alt={`${p.name}: ${p.line}`} fetchPriority="high" className="size-full object-cover object-top" />
                 ) : (
                   <Art seed={`page-${s.key}-${p.slug}`} name={p.name} tint={p.tint} kind={kindFor(p.kind)} ratio={16 / 10} />
                 )}
               </div>
             </BrowserWindow>
           )}
-        </BlurFade>
+        </div>
 
         <section className="grid gap-x-16 gap-y-8 py-24 md:grid-cols-[1fr_1.5fr]">
           <BlurFade inView>
@@ -134,7 +141,7 @@ export default async function ProjectPage(props: PageProps<"/[side]/work/[slug]"
             {wide.map((src, i) => (
               <BlurFade key={src} inView>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={src} alt={`${p.name}, image ${i + 1}`} loading="lazy" decoding="async" className="w-full rounded-3xl border" style={{ aspectRatio: photoRatio(src) }} />
+                <img src={src} {...sizesFor(src, "(max-width: 1200px) 94vw, 1090px")} alt={`${p.name}: ${p.line}, image ${i + 1}`} loading="lazy" decoding="async" className="w-full rounded-3xl border" style={{ aspectRatio: photoRatio(src) }} />
               </BlurFade>
             ))}
             {tall.length > 0 && (
@@ -142,7 +149,7 @@ export default async function ProjectPage(props: PageProps<"/[side]/work/[slug]"
                 {tall.map((src, i) => (
                   <BlurFade key={src} inView className="mb-6 break-inside-avoid">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={src} alt={`${p.name}, image ${wide.length + i + 1}`} loading="lazy" decoding="async" className="w-full rounded-3xl border" style={{ aspectRatio: photoRatio(src) }} />
+                    <img src={src} {...sizesFor(src, "(max-width: 639px) 94vw, (max-width: 1200px) 46vw, 535px")} alt={`${p.name}: ${p.line}, image ${wide.length + i + 1}`} loading="lazy" decoding="async" className="w-full rounded-3xl border" style={{ aspectRatio: photoRatio(src) }} />
                   </BlurFade>
                 ))}
               </div>

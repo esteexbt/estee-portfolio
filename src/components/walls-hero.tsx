@@ -6,7 +6,7 @@ import Link from "next/link";
 import { Media, kindFor } from "@/components/art";
 import { InViewClass } from "@/components/fx";
 import { CurvedWall } from "@/components/curved-wall";
-import { thumb } from "@/lib/media";
+import { smallPhoto, thumb, wallImage } from "@/lib/media";
 import { dealer, poolFor, shape } from "@/lib/pool";
 import type { Side } from "@/content/site";
 
@@ -26,7 +26,7 @@ function ContactIcon({ href }: { href: string }) {
 export function WallsHero({ side }: { side: Side }) {
   const first = side.contact[0];
   // Every real project image on this side, for the curved walls.
-  const wallImages = poolFor(side).map((p) => thumb(p.src!));
+  const wallImages = poolFor(side).map((p) => wallImage(p.src!));
   // Phones: two rows that don't share a picture.
   const d = dealer(side);
   const mobileRows = [d.deal(8), d.deal(8)];
@@ -38,7 +38,7 @@ export function WallsHero({ side }: { side: Side }) {
         <div className="relative">
           <div className="hero-avatar overflow-hidden rounded-full bg-primary">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={side.photo} alt={side.photoAlt} fetchPriority="high" decoding="async" className="size-full object-cover object-center" />
+            <img src={smallPhoto(side.photo)} alt={side.photoAlt} fetchPriority="high" decoding="async" className="size-full object-cover object-center" />
           </div>
         </div>
         <div className="mt-4 text-[13px] font-medium text-muted-foreground">{side.fullName}</div>

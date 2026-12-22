@@ -115,6 +115,7 @@ async function buildSheet(srcs: string[], bg: string) {
   const r = 11;
   const at = planner(ok.length);
   for (let c = 0; c < COLS; c++) {
+    await new Promise((r) => setTimeout(r)); // a breath between columns, so scrolling and taps stay smooth
     for (let row = 0; row < ROWS; row++) {
       const im = ok[at(c, row)];
       const bx = c * cw + gap;
@@ -213,7 +214,15 @@ export function CurvedWall({ images, className = "" }: { images: string[]; class
       if (!raf && visible && ready) raf = requestAnimationFrame(draw);
     };
 
-    buildSheet(images, tileBg).then((sheet) => {
+    // Phones never show the wall, so they never download it. It loads once the page itself is done,
+    // and also if a small window is made bigger later.
+    let asked = false;
+    const load = () => {
+      if (asked || !alive || !cv.clientWidth) return;
+      asked = true;
+      buildSheet(images, tileBg).then(show);
+    };
+    const show = (sheet: HTMLCanvasElement) => {
       if (!alive) return;
       const tex = gl.createTexture();
       gl.bindTexture(gl.TEXTURE_2D, tex);
@@ -228,9 +237,13 @@ export function CurvedWall({ images, className = "" }: { images: string[]; class
       resize();
       ready = true;
       kick();
-    });
+    };
+    if (document.readyState === "complete") load();
+    else window.addEventListener("load", load, { once: true });
 
     const ro = new ResizeObserver(() => {
+      if (!cv.clientWidth) return;
+      if (document.readyState === "complete") load();
       resize();
       if (reduce && ready) requestAnimationFrame(draw);
       kick();
@@ -252,6 +265,7 @@ export function CurvedWall({ images, className = "" }: { images: string[]; class
       ro.disconnect();
       io.disconnect();
       document.removeEventListener("visibilitychange", vis);
+      window.removeEventListener("load", load);
     };
   }, [key]); // eslint-disable-line react-hooks/exhaustive-deps
 

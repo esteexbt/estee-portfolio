@@ -32,6 +32,30 @@ export function thumb(src: string) {
   return fs.existsSync(path.join(process.cwd(), "public", small)) ? small : src;
 }
 
+/** The hero wall's own tiny copy (made by scripts/images.mjs), or the card copy. */
+export function wallImage(src: string) {
+  const small = src.replace("/assets/projects/", "/assets/wall/").replace(/\.\w+$/, ".webp");
+  return fs.existsSync(path.join(process.cwd(), "public", small)) ? small : thumb(src);
+}
+
+/** A lighter copy of your portrait for small spots (<name>-700.webp), if there is one. */
+export function smallPhoto(src: string) {
+  const small = src.replace(/\.webp$/, "-700.webp");
+  return fs.existsSync(path.join(process.cwd(), "public", small)) ? small : src;
+}
+
+/** Lets phones pick a smaller copy of a big image (made by scripts/images.mjs). */
+export function sizesFor(src: string, sizes: string) {
+  const mid = src.replace("/assets/projects/", "/assets/mid/").replace(/\.\w+$/, ".webp");
+  if (!fs.existsSync(path.join(process.cwd(), "public", mid))) return {};
+  try {
+    const { width } = imageSize(fs.readFileSync(path.join(process.cwd(), "public", src)));
+    return { srcSet: `${mid} 900w, ${src} ${width}w`, sizes };
+  } catch {
+    return {};
+  }
+}
+
 export function youtubeId(link?: string) {
   if (!link) return null;
   const m = link.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);

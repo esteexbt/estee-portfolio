@@ -10,7 +10,7 @@ import { Media, kindFor } from "@/components/art";
 import { CopyLine, InViewClass, PageProgress, Rail, ReelCard, Shrink, VideoCard, type CardData } from "@/components/fx";
 import { Scene, Words, type Screen } from "@/components/scene";
 import { BlurFade } from "@/components/ui/blur-fade";
-import { getMedia, thumb, youtubeEmbed } from "@/lib/media";
+import { smallPhoto, getMedia, thumb, youtubeEmbed } from "@/lib/media";
 import { dealer, shape, shown, type Pick } from "@/lib/pool";
 import { sides, type Project, type SideKey } from "@/content/site";
 import { logos } from "@/content/logos";
@@ -32,7 +32,7 @@ export function Footer({ sideKey }: { sideKey: SideKey }) {
           <div className="col-span-2 md:col-span-1">
             <div className="flex items-center gap-2 text-[19px] font-semibold tracking-[-0.03em]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={side.photo} alt={side.photoAlt} width={28} height={28} loading="lazy" decoding="async" className="size-7 rounded-full object-cover object-center" />
+              <img src={smallPhoto(side.photo)} alt={side.photoAlt} width={28} height={28} loading="lazy" decoding="async" className="size-7 rounded-full object-cover object-center" />
               {side.fullName}
             </div>
             <p className="mt-3 max-w-[280px] text-[14.5px] leading-relaxed text-muted-foreground">{side.intro}</p>
@@ -243,7 +243,7 @@ export function SidePage({ sideKey }: { sideKey: SideKey }) {
               title={side.reel.title}
               note={side.reel.note}
               embed={youtubeEmbed(side.reel.video)}
-              photo={side.cutout ?? side.photo}
+              photo={smallPhoto(side.cutout ?? side.photo)}
               photoAlt={side.photoAlt}
               focus={side.photoFocus ?? { x: 0.5, y: 0.35 }}
             />
@@ -335,7 +335,7 @@ export function SidePage({ sideKey }: { sideKey: SideKey }) {
             <div className="flex items-center gap-3">
               <span className="size-11 overflow-hidden rounded-full bg-primary">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={side.photo} alt="" loading="lazy" className="size-full object-cover" />
+                <img src={smallPhoto(side.photo)} alt="" loading="lazy" className="size-full object-cover" />
               </span>
               <div>
                 <div className="text-[15px] font-semibold">{side.fullName}</div>
@@ -543,7 +543,7 @@ export function SidePage({ sideKey }: { sideKey: SideKey }) {
             <div className="relative size-full bg-[var(--hot)]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src={side.cutout ?? side.photo}
+                src={smallPhoto(side.cutout ?? side.photo)}
                 alt={side.photoAlt}
                 loading="lazy"
                 decoding="async"
@@ -585,7 +585,7 @@ export function SidePage({ sideKey }: { sideKey: SideKey }) {
 
         {/* Lime band with moving text, then tools that drop into a pile */}
         <InViewClass className="mt-28 overflow-hidden sm:mt-36" activeClass="band-on">
-          <div className="ticker py-5" aria-label={side.marquee.join(", ")}>
+          <div className="ticker py-5" role="img" aria-label={side.marquee.join(", ")}>
             <div className="ticker-track flex w-max items-center" aria-hidden>
               {[0, 1].map((copy) =>
                 side.marquee.map((t, i) => {
@@ -624,7 +624,7 @@ export function SidePage({ sideKey }: { sideKey: SideKey }) {
             <BlurFade inView>
               <div className="relative flex min-h-[420px] min-w-0 flex-col justify-end overflow-hidden rounded-[28px] p-6 sm:min-h-[540px] sm:rounded-[32px] sm:p-9">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={side.photo} alt={side.photoAlt} loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover" style={{ objectPosition: `${(side.photoFocus?.x ?? 0.5) * 100}% ${(side.photoFocus?.y ?? 0.3) * 100}%` }} />
+                <img src={smallPhoto(side.photo)} alt={side.photoAlt} loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover" style={{ objectPosition: `${(side.photoFocus?.x ?? 0.5) * 100}% ${(side.photoFocus?.y ?? 0.3) * 100}%` }} />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
                 <div className="relative text-white">
                   <div className="text-[clamp(30px,3.4vw,44px)] font-semibold leading-[1] tracking-[-0.045em]">
