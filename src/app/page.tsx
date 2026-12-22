@@ -4,7 +4,8 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { TextAnimate } from "@/components/ui/text-animate";
 import { sides } from "@/content/site";
-import { photoRatio } from "@/lib/media";
+import { photoRatio, wallSheet } from "@/lib/media";
+import { WarmWalls } from "@/components/wall-cache";
 import { JsonLd } from "@/components/json-ld";
 import { homeData, pageMeta, PERSON } from "@/lib/seo";
 
@@ -47,6 +48,8 @@ export default function Home() {
   return (
     <main className="flex flex-col md:h-svh md:min-h-[640px] md:flex-row">
       <JsonLd data={homeData()} />
+      {/* Both walls are ready before a side is picked. */}
+      <WarmWalls sheets={[wallSheet("estee"), wallSheet("chimbuzor")]} />
       <h1 className="sr-only">
         {PERSON.name}, also known as {PERSON.alias}: {PERSON.role.toLowerCase()}
       </h1>

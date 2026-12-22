@@ -49,6 +49,8 @@ const nextConfig: NextConfig = {
       },
       // Visitors' browsers keep images for a day, so moving around and coming back is quick.
       ...["/assets/:path*", "/logos/:path*", "/icons/:path*", "/og/:path*"].map((source) => ({ source, headers: keep })),
+      // The baked walls get a new name whenever they change, so browsers can keep them for good.
+      { source: "/assets/wall/:file(sheet-.*)", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
       // Other websites can't show your project images straight from your site.
       { source: "/assets/projects/:path*", headers: [{ key: "Cross-Origin-Resource-Policy", value: "same-origin" }] },
     ];

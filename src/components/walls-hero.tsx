@@ -6,7 +6,8 @@ import Link from "next/link";
 import { Media, kindFor } from "@/components/art";
 import { InViewClass } from "@/components/fx";
 import { CurvedWall } from "@/components/curved-wall";
-import { smallPhoto, thumb, wallImage } from "@/lib/media";
+import { WarmWalls } from "@/components/wall-cache";
+import { smallPhoto, thumb, wallImage, wallScript, wallSheet } from "@/lib/media";
 import { dealer, poolFor, shape } from "@/lib/pool";
 import type { Side } from "@/content/site";
 
@@ -27,12 +28,16 @@ export function WallsHero({ side }: { side: Side }) {
   const first = side.contact[0];
   // Every real project image on this side, for the curved walls.
   const wallImages = poolFor(side).map((p) => wallImage(p.src!));
+  const sheet = wallSheet(side.key);
   // Phones: two rows that don't share a picture.
   const d = dealer(side);
   const mobileRows = [d.deal(8), d.deal(8)];
   return (
     <InViewClass className="walls-hero relative isolate flex flex-col overflow-hidden" activeClass="walls-on">
-      <CurvedWall images={wallImages} className="pointer-events-none absolute inset-0 -z-10 hidden size-full md:block" />
+      <WarmWalls sheets={[wallSheet(side.key === "estee" ? "chimbuzor" : "estee")]} />
+      <CurvedWall images={sheet ? [] : wallImages} sheet={sheet} className="pointer-events-none absolute inset-0 -z-10 hidden size-full md:block" />
+      {/* Starts the wall right here, while the rest of the page is still on its way. */}
+      {sheet && <script dangerouslySetInnerHTML={{ __html: `${wallScript()}(function(){var c=document.currentScript.previousElementSibling;window.startWall&&startWall(c,${JSON.stringify(sheet)})})()` }} />}
 
       <div className="hero-copy relative mx-auto flex w-full max-w-[1000px] flex-1 flex-col items-center justify-center px-5 pt-24 pb-10 text-center md:pb-[6svh] md:pt-0">
         <div className="relative">

@@ -38,6 +38,24 @@ export function wallImage(src: string) {
   return fs.existsSync(path.join(process.cwd(), "public", small)) ? small : thumb(src);
 }
 
+export type WallSheet = { small: string; full: string };
+
+/** The ready-made wall for a side (baked by scripts/images.mjs on each build). While you're editing
+ *  with npm run dev, the wall is put together from the images instead, so new ones show up. */
+export function wallSheet(side: string): WallSheet | undefined {
+  if (process.env.NODE_ENV !== "production") return undefined;
+  try {
+    return JSON.parse(fs.readFileSync(path.join(process.cwd(), "public/assets/wall/sheets.json"), "utf8"))[side];
+  } catch {
+    return undefined;
+  }
+}
+
+/** The wall's drawing code, without its comments, to write into the page. */
+export function wallScript() {
+  return fs.readFileSync(path.join(process.cwd(), "public", "wall.js"), "utf8").replace(/^\s*\/\/.*$/gm, "").replace(/\n\s*/g, "\n");
+}
+
 /** A lighter copy of your portrait for small spots (<name>-700.webp), if there is one. */
 export function smallPhoto(src: string) {
   const small = src.replace(/\.webp$/, "-700.webp");
