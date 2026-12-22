@@ -10,7 +10,8 @@ import { Media, kindFor } from "@/components/art";
 import { CopyLine, InViewClass, PageProgress, Rail, ReelCard, Shrink, type CardData } from "@/components/fx";
 import { Scene, Words, type Screen } from "@/components/scene";
 import { BlurFade } from "@/components/ui/blur-fade";
-import { getMedia, youtubeId } from "@/lib/media";
+import { getMedia, thumb, youtubeId } from "@/lib/media";
+import { dealer, shape, shown, type Pick } from "@/lib/pool";
 import { sides, type Project, type SideKey } from "@/content/site";
 import { logos } from "@/content/logos";
 
@@ -32,7 +33,7 @@ export function Footer({ sideKey }: { sideKey: SideKey }) {
   const base = `/${sideKey}`;
   const cols: [string, [string, string][]][] = [
     ["Pages", [["Work", `${base}#work`], ["Services", `${base}#services`], ["About", `${base}#about`], ["Reel", `${base}#reel`]]],
-    ["Work", side.projects.filter((p) => p.featured).slice(0, 4).map((p) => [p.name, `${base}/work/${p.slug}`] as [string, string])],
+    ["Work", shown(side).filter((p) => p.featured).slice(0, 4).map((p) => [p.name, `${base}/work/${p.slug}`] as [string, string])],
     ["Find me", side.socials.map((s) => [s.label, s.href] as [string, string])],
   ];
   return (
@@ -137,6 +138,11 @@ function card(sideKey: SideKey, p: Project, i: number, tag = ""): CardData {
   };
 }
 
+/** A card for one dealt image, linking to the project it came from. */
+function dealt(sideKey: SideKey, p: Pick, i: number, tag: string): CardData {
+  return { ...card(sideKey, p.project, i, tag), src: p.src && thumb(p.src) };
+}
+
 function Tile({ c, ratio = 4 / 3 }: { c: CardData; ratio?: number }) {
   return <Media src={c.src} alt={c.name} seed={c.seed} name={c.name} tint={c.tint} kind={c.kind} ratio={ratio} />;
 }
@@ -162,9 +168,7 @@ function evenRows<T>(items: T[], max: number): T[][] {
 export function SidePage({ sideKey }: { sideKey: SideKey }) {
   const side = sides[sideKey];
   const other = sides[sideKey === "estee" ? "chimbuzor" : "estee"];
-  const ps = side.projects;
-  // Projects with real images lead wherever cards are shown.
-  const ordered = [...ps.filter((p) => getMedia(p.slug).cover), ...ps.filter((p) => !getMedia(p.slug).cover)];
+  const ps = shown(side);
   // Story cards go two to a row, so an odd one out joins the slider below.
   const allFeatured = ps.filter((p) => p.featured);
   const featured = allFeatured.slice(0, allFeatured.length - (allFeatured.length % 2));
@@ -172,10 +176,21 @@ export function SidePage({ sideKey }: { sideKey: SideKey }) {
   const yt = youtubeId(side.reel.video);
   const behance = side.socials.find((s) => s.label === "Behance")?.href ?? "https://www.behance.net/esteexbt";
 
-  const stack = ordered.slice(0, 7).map((p, i) => card(sideKey, p, i, "st"));
-  const rows = [0, 1].map((r) => (r ? [...ordered].reverse() : ordered).map((p, i) => card(sideKey, p, i + r * 20, `row${r}`)));
-  const shrinkTiles = Array.from({ length: 8 }, (_, i) => card(sideKey, ordered[(i + 1) % ordered.length], i + 40, "g"));
-  const stickers = ordered.map((p, i) => card(sideKey, p, i + 60, "tk"));
+  // Every group of pictures below is dealt from one pool, so nothing repeats until it has all been
+  // shown. The covers are already on the project cards, so they go to the back of the queue.
+  const d = dealer(side);
+  d.mark(ps.map((p) => getMedia(p.slug).cover));
+  const deal = (n: number, tag: string, want?: "tall" | "wide") => d.deal(n, want).map((p, i) => dealt(sideKey, p, i, tag));
+  const stack = deal(7, "st", "tall");
+  const shrinkTiles = deal(8, "g", "wide");
+  const rows = [deal(12, "row0"), deal(12, "row1")];
+  const [hello] = deal(1, "hi");
+  const stickers = deal(side.marquee.length, "tk");
+  // Phones show a short row of cards on five screens instead of the moving stack.
+  const phone = dealer(side);
+  phone.deal(16); // the ones already in the phone hero's two rows
+  phone.mark(ps.map((p) => getMedia(p.slug).cover));
+  const phoneRows = [4, 4, 4, 4, 6].map((n, r) => phone.deal(n, "tall").map((p, i) => dealt(sideKey, p, i, `ph${r}`)));
 
   const screens: Screen[] = [
     {
@@ -270,7 +285,7 @@ export function SidePage({ sideKey }: { sideKey: SideKey }) {
                     );
                     const cls = "logo-card grid place-items-center overflow-hidden rounded-[16px] sm:rounded-[18px]";
                     const style = l.bg ? { background: l.bg } : undefined;
-                    const proj = l.slug && side.projects.find((p) => p.slug === l.slug);
+                    const proj = l.slug && ps.find((p) => p.slug === l.slug);
                     return proj ? (
                       <Link key={n} href={`/${sideKey}/work/${proj.slug}`} aria-label={`${n}: see the project`} className={`${cls} logo-card-link`} style={style}>
                         {inner}
@@ -385,6 +400,7 @@ export function SidePage({ sideKey }: { sideKey: SideKey }) {
       <main>
         <Scene
           cards={stack}
+          phoneRows={phoneRows}
           screens={screens}
           anchors={[
             { id: "reel", step: 2 },
@@ -401,7 +417,7 @@ export function SidePage({ sideKey }: { sideKey: SideKey }) {
                 <div className="drift-track flex w-max gap-3" style={{ animationDirection: r ? "reverse" : "normal" }}>
                   {[0, 1].map((copy) =>
                     row.map((c) => (
-                      <div key={`${copy}-${c.key}`} className="h-[clamp(84px,9vw,128px)] shrink-0 overflow-hidden rounded-[16px]" style={{ aspectRatio: 4 / 3 }}>
+                      <div key={`${copy}-${c.key}`} className="h-[clamp(84px,9vw,128px)] shrink-0 overflow-hidden rounded-[16px]" style={{ aspectRatio: shape(c.src) }}>
                         <Media src={c.src} alt="" seed={`${c.seed}-${copy}`} name={c.name} tint={c.tint} kind={c.kind} ratio={4 / 3} />
                       </div>
                     )),
@@ -469,11 +485,13 @@ export function SidePage({ sideKey }: { sideKey: SideKey }) {
             >
               {more.map((p, i) => {
                 const c = card(sideKey, p, i, "more");
+                // All cards share one height; each is as wide as its own cover, so nothing gets cut off.
+                const r = Math.max(0.8, shape(c.src));
                 return (
-                  <Link key={p.slug} href={c.href!} className="group w-[min(72vw,280px)] shrink-0 snap-start">
-                    <div className="overflow-hidden rounded-[22px]" style={{ aspectRatio: 4 / 5 }}>
+                  <Link key={p.slug} href={c.href!} className="group shrink-0 snap-start" style={{ width: `calc(min(300px, 46vw) * ${r.toFixed(3)})` }}>
+                    <div className="overflow-hidden rounded-[22px]" style={{ aspectRatio: r }}>
                       <div className="size-full transition-transform duration-500 group-hover:scale-[1.04]">
-                        <Tile c={c} ratio={4 / 5} />
+                        <Tile c={c} ratio={r} />
                       </div>
                     </div>
                     <div className="mt-3 text-[16px] font-medium">{p.name}</div>
@@ -619,7 +637,7 @@ export function SidePage({ sideKey }: { sideKey: SideKey }) {
             <BlurFade inView delay={0.08}>
               <div className="relative flex min-h-[420px] min-w-0 flex-col justify-end overflow-hidden rounded-[28px] p-6 sm:min-h-[540px] sm:rounded-[32px] sm:p-9">
                 <div className="absolute inset-0">
-                  <Tile c={stack[1] ?? stack[0]} ratio={1} />
+                  <Tile c={hello} ratio={1} />
                 </div>
                 <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/65 to-black/35" />
                 <div className="relative text-white">

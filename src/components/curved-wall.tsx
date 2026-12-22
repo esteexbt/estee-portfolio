@@ -7,9 +7,10 @@
 // wall keeps rolling. One canvas, paused when the hero is off screen.
 import { useEffect, useRef } from "react";
 
-const COLS = 4; // columns in the sheet
-const ROWS = 6; // tiles per column in the sheet
-const SHEET = 2048; // sheet size in pixels (square, so the GPU can smooth it)
+const COLS = 6; // columns in the sheet: the first three are the left wall, the last three the right
+const ROWS = 18; // tiles per column, enough that the far column (18 rows on screen) needn't repeat
+const SHEET_W = 2048; // sheet size in pixels (powers of two, so the GPU can smooth it)
+const SHEET_H = 4096;
 
 const VERT = `
 attribute vec2 p;
@@ -44,8 +45,8 @@ vec4 wall(float s, float y, float side) {
   float colW = edge * (1.0 + B) / NC; // screen width of one column at the outer edge
   float v = d * 0.5 * aspect / (colW * 0.6667) * k;
   // The right wall reads left to right too, so it runs the other way across the sheet.
-  float ax = (side > 0.5 ? (2.0 - u * NC) : u * NC) / float(${COLS});
-  float ay = v / float(${ROWS}) + uTime * 0.02 + side * 0.5 + (1.0 - uIntro) * (1.0 - uIntro) * 0.9;
+  float ax = (side > 0.5 ? (float(${COLS}) - u * NC) : u * NC) / float(${COLS});
+  float ay = v / float(${ROWS}) + uTime * 0.0067 + side * 0.5 + (1.0 - uIntro) * (1.0 - uIntro) * 0.3;
   vec4 c = texture2D(uTex, vec2(ax, ay));
   float soft = 1.0 - smoothstep(edge - 0.018, edge, s);
   float a = c.a * soft * smoothstep(0.0, 0.35, uIntro);
@@ -69,6 +70,26 @@ function shader(gl: WebGLRenderingContext, type: number, src: string) {
   return s;
 }
 
+// How many different images each column gets, [edge, middle, far], for one wall. The far column shows
+// the most rows at once, so it gets the most. No image is ever in two columns.
+const SPLITS = [
+  [9, 18, 18],
+  [9, 9, 18],
+  [6, 9, 9],
+  [6, 6, 9],
+  [6, 6, 6],
+  [3, 6, 6],
+];
+
+/** Which image goes in a column and row, for n images. */
+function planner(n: number) {
+  const split = SPLITS.find((s) => (s[0] + s[1] + s[2]) * 2 <= n);
+  if (!split) return (c: number, row: number) => (c * 5 + row) % Math.max(1, n); // too few to split up
+  const sizes = [...split, ...[...split].reverse()]; // the right wall runs from far to edge
+  const starts = sizes.map((_, i) => sizes.slice(0, i).reduce((a, b) => a + b, 0));
+  return (c: number, row: number) => starts[c] + (row % sizes[c]);
+}
+
 /** Packs the images into one sheet of rounded tiles. */
 async function buildSheet(srcs: string[], bg: string) {
   const imgs = await Promise.all(
@@ -85,16 +106,17 @@ async function buildSheet(srcs: string[], bg: string) {
   );
   const ok = imgs.filter(Boolean) as HTMLImageElement[];
   const cv = document.createElement("canvas");
-  cv.width = SHEET;
-  cv.height = SHEET;
+  cv.width = SHEET_W;
+  cv.height = SHEET_H;
   const x = cv.getContext("2d")!;
-  const cw = SHEET / COLS;
-  const ch = SHEET / ROWS;
-  const gap = 14;
-  const r = 16;
+  const cw = SHEET_W / COLS;
+  const ch = SHEET_H / ROWS;
+  const gap = 9;
+  const r = 11;
+  const at = planner(ok.length);
   for (let c = 0; c < COLS; c++) {
     for (let row = 0; row < ROWS; row++) {
-      const im = ok[(c * 5 + row * 3) % Math.max(1, ok.length)];
+      const im = ok[at(c, row)];
       const bx = c * cw + gap;
       const by = row * ch + gap + Math.round(((c * 0.37) % 1) * ch);
       const w = cw - gap * 2;
@@ -102,16 +124,16 @@ async function buildSheet(srcs: string[], bg: string) {
       x.save();
       x.beginPath();
       x.roundRect(bx, by, w, h, r);
-      if (by + h > SHEET) x.roundRect(bx, by - SHEET, w, h, r); // wraps to the top
+      if (by + h > SHEET_H) x.roundRect(bx, by - SHEET_H, w, h, r); // wraps to the top
       x.clip();
-      for (const oy of by + h > SHEET ? [0, -SHEET] : [0]) {
+      for (const oy of by + h > SHEET_H ? [0, -SHEET_H] : [0]) {
         x.fillStyle = bg;
         x.fillRect(bx, by + oy, w, h);
         if (im) {
           const s = Math.max(w / im.naturalWidth, h / im.naturalHeight);
           const iw = im.naturalWidth * s;
           const ih = im.naturalHeight * s;
-          x.drawImage(im, bx + (w - iw) / 2, by + oy + (h - ih) / 2, iw, ih);
+          x.drawImage(im, bx + (w - iw) / 2, by + oy + (h - ih) * (ih > h * 1.4 ? 0.25 : 0.5), iw, ih);
         }
       }
       x.restore();

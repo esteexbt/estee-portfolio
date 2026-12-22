@@ -58,11 +58,10 @@ function stepped(p: number) {
 export type Screen = { key: string; node: ReactNode };
 
 // On phones the screens stack, and these ones get a short row of work under them.
-// Each row starts further along the list, so the same cards don't repeat screen after screen.
+// Each has its own cards (phoneRows), so nothing repeats screen after screen.
 const STILL_ROWS = [0, 1, 4, 5, 6];
-const rotate = <T,>(a: T[], by: number) => (a.length ? [...a.slice(by % a.length), ...a.slice(0, by % a.length)] : a);
 
-export function Scene({ cards, screens, anchors = [] }: { cards: CardData[]; screens: Screen[]; anchors?: { id: string; step: number }[] }) {
+export function Scene({ cards, phoneRows, screens, anchors = [] }: { cards: CardData[]; phoneRows: CardData[][]; screens: Screen[]; anchors?: { id: string; step: number }[] }) {
   const wrap = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const cardEls = useRef<(HTMLDivElement | null)[]>([]);
@@ -166,7 +165,7 @@ export function Scene({ cards, screens, anchors = [] }: { cards: CardData[]; scr
             {s.node}
             {STILL_ROWS.includes(i) && (
               <div className="no-scrollbar still-row mt-6 flex snap-x gap-3 overflow-x-auto px-[clamp(16px,4vw,48px)] pb-2">
-                {rotate(cards, STILL_ROWS.indexOf(i) * 3).slice(0, i === 6 ? 6 : 4).map((c) => (
+                {(phoneRows[STILL_ROWS.indexOf(i)] ?? []).map((c) => (
                   <Link key={c.key} href={c.href ?? "#work"} aria-label={c.name} className="h-44 w-36 shrink-0 snap-start overflow-hidden rounded-2xl">
                     <Media src={c.src} alt={c.name} seed={`still-${i}-${c.seed}`} name={c.name} tint={c.tint} kind={c.kind} ratio={4 / 5} />
                   </Link>

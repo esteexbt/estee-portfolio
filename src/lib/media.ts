@@ -26,6 +26,12 @@ export function getMedia(slug: string): Media {
   return { cover: cover && url(cover), loop: loop && url(loop), screens };
 }
 
+/** The small copy of an image for walls and cards, if there is one (public/assets/thumbs/<slug>/). */
+export function thumb(src: string) {
+  const small = src.replace("/assets/projects/", "/assets/thumbs/").replace(/\.\w+$/, ".webp");
+  return fs.existsSync(path.join(process.cwd(), "public", small)) ? small : src;
+}
+
 export function youtubeId(link?: string) {
   if (!link) return null;
   const m = link.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);

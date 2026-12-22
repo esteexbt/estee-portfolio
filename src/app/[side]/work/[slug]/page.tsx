@@ -13,7 +13,8 @@ import { BrowserWindow } from "@/components/ui/browser-window";
 import { HeroVideoDialog } from "@/components/ui/hero-video-dialog";
 import { ProgressiveBlur } from "@/components/ui/progressive-blur";
 import { TextAnimate } from "@/components/ui/text-animate";
-import { getMedia, youtubeId } from "@/lib/media";
+import { getMedia, photoRatio, youtubeId } from "@/lib/media";
+import { shown } from "@/lib/pool";
 import { Art, kindFor } from "@/components/art";
 import { getSide, sideKeys, sides } from "@/content/site";
 
@@ -24,8 +25,10 @@ export function generateStaticParams() {
 async function load(props: PageProps<"/[side]/work/[slug]">) {
   const { side, slug } = await props.params;
   const s = getSide(side);
-  const i = s ? s.projects.findIndex((p) => p.slug === slug) : -1;
-  return s && i >= 0 ? { s, p: s.projects[i], next: s.projects[(i + 1) % s.projects.length] } : null;
+  const p = s?.projects.find((x) => x.slug === slug);
+  if (!s || !p) return null;
+  const list = shown(s);
+  return { s, p, next: list[(list.indexOf(p) + 1) % list.length] ?? p };
 }
 
 export async function generateMetadata(props: PageProps<"/[side]/work/[slug]">): Promise<Metadata> {
@@ -39,6 +42,8 @@ export default async function ProjectPage(props: PageProps<"/[side]/work/[slug]"
   const { s, p, next } = d;
   const other = sides[s.key === "estee" ? "chimbuzor" : "estee"];
   const m = getMedia(p.slug);
+  const wide = m.screens.filter((src) => photoRatio(src) >= 1.25);
+  const tall = m.screens.filter((src) => photoRatio(src) < 1.25);
   const pixel = false; // both sides use the same clean type
   const yt = youtubeId(p.video);
   const host = p.links?.[0]?.href.replace(/^https?:\/\//, "").replace(/\/$/, "") ?? `${p.slug}`;
@@ -81,7 +86,7 @@ export default async function ProjectPage(props: PageProps<"/[side]/work/[slug]"
                 }}
               >
                 {m.loop ? (
-                  <video src={m.loop} autoPlay muted loop playsInline className="size-full object-cover object-top" />
+                  <video src={m.loop} poster={m.cover} autoPlay muted loop playsInline className="size-full object-cover object-top" />
                 ) : m.cover ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={m.cover} alt={`${p.name} cover`} className="size-full object-cover object-top" />
@@ -123,13 +128,24 @@ export default async function ProjectPage(props: PageProps<"/[side]/work/[slug]"
         </section>
 
         {m.screens.length > 0 && (
-          <section className="grid gap-6 pb-24">
-            {m.screens.map((src, i) => (
-              <BlurFade key={src} inView delay={0.04 * i}>
+          <section className="space-y-6 pb-24">
+            {/* Wide images run full width; square and tall ones sit two to a row at their own height. */}
+            {wide.map((src, i) => (
+              <BlurFade key={src} inView>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={src} alt={`${p.name} screen ${i + 1}`} className="w-full rounded-3xl border" />
+                <img src={src} alt={`${p.name}, image ${i + 1}`} loading="lazy" decoding="async" className="w-full rounded-3xl border" style={{ aspectRatio: photoRatio(src) }} />
               </BlurFade>
             ))}
+            {tall.length > 0 && (
+              <div className="gap-6 sm:columns-2">
+                {tall.map((src, i) => (
+                  <BlurFade key={src} inView className="mb-6 break-inside-avoid">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={src} alt={`${p.name}, image ${wide.length + i + 1}`} loading="lazy" decoding="async" className="w-full rounded-3xl border" style={{ aspectRatio: photoRatio(src) }} />
+                  </BlurFade>
+                ))}
+              </div>
+            )}
           </section>
         )}
 
