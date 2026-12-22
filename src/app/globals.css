@@ -306,7 +306,7 @@ body {
    Safari gets the blur. */
 .site-nav {
   position: relative;
-  border-color: transparent;
+  border-color: var(--border); /* a thin, gentle stroke around the bar */
   background: linear-gradient(180deg, color-mix(in srgb, var(--background) 76%, transparent), color-mix(in srgb, var(--background) 62%, transparent));
   -webkit-backdrop-filter: blur(12px) saturate(1.8);
   backdrop-filter: blur(12px) saturate(1.8);
@@ -315,7 +315,7 @@ body {
 .site-nav[data-liquid] {
   background: color-mix(in srgb, var(--background) 10%, transparent);
   backdrop-filter: blur(0.6px) var(--lens) saturate(1.35);
-  /* No border and no inner shine: just the bend, and a soft shadow underneath to lift it off the page. */
+  /* A thin, gentle stroke and no inner shine: just the bend, and a soft shadow underneath to lift it off the page. */
   box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.22);
 }
 [data-side="estee"] .site-nav[data-liquid] {
